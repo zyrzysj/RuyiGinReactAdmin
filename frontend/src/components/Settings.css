@@ -1,0 +1,124 @@
+.ry-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ry-settings-layout {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+/* 标签导航 */
+.ry-settings-tabs {
+  width: 180px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--ry-bg-card);
+  border-radius: var(--radius-md);
+  padding: 8px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--ry-border-light);
+}
+.ry-settings-tab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-sm);
+  color: var(--ry-text-primary);
+  font-size: 13px;
+  cursor: pointer;
+  transition: var(--transition);
+  text-align: left;
+  width: 100%;
+}
+.ry-settings-tab:hover {
+  background: var(--ry-bg);
+}
+.ry-settings-tab.active {
+  background: rgba(45, 110, 207, 0.08);
+  color: var(--ry-primary-light);
+  font-weight: 500;
+}
+.ry-settings-tab svg {
+  flex-shrink: 0;
+}
+
+/* 内容区 */
+.ry-settings-content {
+  flex: 1;
+  position: relative;
+  min-height: 400px;
+}
+.ry-settings-form {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.ry-settings-form h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ry-primary-darkest);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ry-border-light);
+}
+
+/* 保存按钮区 */
+.ry-settings-actions {
+  padding: 16px 24px;
+  border-top: 1px solid var(--ry-border-light);
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* 保存提示 */
+.ry-settings-toast {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: var(--ry-success);
+  color: white;
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: var(--shadow-md);
+  z-index: 10;
+  animation: ry-toast-in 0.3s;
+}
+@keyframes ry-toast-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 多行文本 */
+.ry-form-group textarea {
+  height: auto;
+  min-height: 80px;
+  padding: 10px 12px;
+  border: 1px solid var(--ry-border);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  outline: none;
+  background: var(--ry-bg-card);
+  color: var(--ry-text-primary);
+  transition: var(--transition);
+  resize: vertical;
+  font-family: inherit;
+}
+.ry-form-group textarea:focus {
+  border-color: var(--ry-primary-light);
+  box-shadow: 0 0 0 3px rgba(45, 110, 207, 0.1);
+}
+
+.ry-form-group input[type="checkbox"] {
+  accent-color: var(--ry-primary-light);
+  cursor: pointer;
+}

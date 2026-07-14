@@ -1,0 +1,95 @@
+/* 如意国风科技蓝 主题变量 */
+:root {
+  /* 主色调 */
+  --ry-primary-darkest: #0a1830;
+  --ry-primary-dark: #0d1f3c;
+  --ry-primary: #1a3a6b;
+  --ry-primary-light: #2d6ecf;
+  --ry-primary-lighter: #4a9eff;
+
+  /* 金色点缀 */
+  --ry-gold: #c9a84c;
+  --ry-gold-light: #e8d48b;
+  --ry-gold-dark: #a8882e;
+
+  /* 中性色 */
+  --ry-bg: #f0f4f8;
+  --ry-bg-card: #ffffff;
+  --ry-text-primary: #1a2a3a;
+  --ry-text-secondary: #5a6a7a;
+  --ry-text-light: #e0e8f0;
+  --ry-border: #d0d8e0;
+  --ry-border-light: #e8eef3;
+
+  /* 功能色 */
+  --ry-success: #22a67e;
+  --ry-warning: #e6a23c;
+  --ry-danger: #e64c3c;
+  --ry-info: #4a9eff;
+
+  /* 尺寸 */
+  --header-height: 60px;
+  --sidebar-width: 240px;
+
+  /* 圆角 */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* 阴影 */
+  --shadow-sm: 0 1px 3px rgba(10, 24, 48, 0.08);
+  --shadow-md: 0 4px 12px rgba(10, 24, 48, 0.12);
+  --shadow-lg: 0 8px 24px rgba(10, 24, 48, 0.16);
+
+  /* 过渡 */
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 全局重置 */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial,
+    sans-serif;
+  font-size: 14px;
+  color: var(--ry-text-primary);
+  background: var(--ry-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(26, 58, 107, 0.2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(26, 58, 107, 0.35);
+}
+
+/* 选中颜色 */
+::selection {
+  background: var(--ry-primary-light);
+  color: white;
+}

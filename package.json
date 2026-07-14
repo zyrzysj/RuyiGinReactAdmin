@@ -1,0 +1,19 @@
+{
+  "name": "ruyi-gin-react-admin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "如意 Gin React 管理后台 - 全栈企业级管理面板",
+  "scripts": {
+    "dev": "npm run dev:frontend",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "preview": "npm --prefix frontend run preview",
+    "lint": "npm --prefix frontend run lint",
+
+    "dev:backend": "cd backend && go run .",
+    "dev:all": "concurrently -n fe,be -c cyan,green \"npm run dev:frontend\" \"npm run dev:backend\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

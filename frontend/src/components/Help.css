@@ -1,0 +1,183 @@
+.ry-help {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 搜索框 */
+.ry-help-search {
+  position: relative;
+  max-width: 480px;
+}
+.ry-help-search svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ry-text-secondary);
+}
+.ry-help-search input {
+  width: 100%;
+  height: 44px;
+  padding: 0 120px 0 42px;
+  border: 1px solid var(--ry-border);
+  border-radius: var(--radius-lg);
+  font-size: 14px;
+  background: var(--ry-bg-card);
+  color: var(--ry-text-primary);
+  outline: none;
+  transition: var(--transition);
+}
+.ry-help-search input:focus {
+  border-color: var(--ry-primary-light);
+  box-shadow: 0 0 0 3px rgba(45, 110, 207, 0.1);
+}
+.ry-help-search-hint {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  color: var(--ry-text-secondary);
+}
+
+/* 两列布局 */
+.ry-help-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.ry-help-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* FAQ 手风琴 */
+.ry-help-faqs {
+  padding: 4px 0;
+}
+.ry-help-faq-item {
+  border-bottom: 1px solid var(--ry-border-light);
+}
+.ry-help-faq-item:last-child { border-bottom: none; }
+
+.ry-help-faq-q {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ry-text-primary);
+  transition: var(--transition);
+  list-style: none;
+}
+.ry-help-faq-q::-webkit-details-marker { display: none; }
+.ry-help-faq-q::after {
+  content: '+';
+  margin-left: auto;
+  font-size: 18px;
+  color: var(--ry-text-secondary);
+  transition: var(--transition);
+}
+details[open] .ry-help-faq-q::after {
+  content: '−';
+}
+.ry-help-faq-q:hover {
+  background: var(--ry-bg);
+}
+.ry-help-faq-num {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ry-text-secondary);
+  width: 24px;
+}
+.ry-help-faq-a {
+  padding: 0 20px 14px 56px;
+  font-size: 13px;
+  color: var(--ry-text-secondary);
+  line-height: 1.8;
+}
+
+/* 快捷键 */
+.ry-help-shortcuts {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ry-shortcut-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ry-shortcut-keys {
+  display: flex;
+  gap: 6px;
+}
+.ry-shortcut-keys kbd {
+  padding: 2px 8px;
+  border: 1px solid var(--ry-border);
+  border-radius: 4px;
+  font-size: 11px;
+  font-family: inherit;
+  background: var(--ry-bg);
+  color: var(--ry-text-primary);
+}
+.ry-shortcut-desc {
+  font-size: 13px;
+  color: var(--ry-text-secondary);
+}
+
+/* 联系我们 */
+.ry-help-contact {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ry-contact-item {
+  display: flex;
+  justify-content: space-between;
+}
+.ry-contact-label {
+  font-size: 13px;
+  color: var(--ry-text-secondary);
+}
+.ry-contact-value {
+  font-size: 13px;
+  color: var(--ry-text-primary);
+  font-weight: 500;
+}
+
+/* 版本信息 */
+.ry-help-version {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ry-version-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.ry-version-row span:first-child {
+  color: var(--ry-text-secondary);
+}
+.ry-version-row span:last-child {
+  color: var(--ry-text-primary);
+  font-weight: 500;
+}
+.ry-badge-dev {
+  display: inline-block;
+  font-size: 11px;
+  padding: 1px 8px;
+  border-radius: 10px;
+  color: var(--ry-warning);
+  background: rgba(230, 162, 60, 0.1);
+  font-weight: 500;
+}

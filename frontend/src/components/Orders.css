@@ -1,0 +1,85 @@
+.ry-orders {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ry-page-subtitle {
+  font-size: 13px;
+  color: var(--ry-text-secondary);
+}
+
+/* 订单统计条 */
+.ry-order-stats {
+  display: flex;
+  gap: 16px;
+}
+.ry-order-stat-item {
+  flex: 1;
+  background: var(--ry-bg-card);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  border: 1px solid var(--ry-border-light);
+  box-shadow: var(--shadow-sm);
+}
+.ry-order-stat-count {
+  display: block;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--stat-color);
+  margin-bottom: 4px;
+}
+.ry-order-stat-label {
+  font-size: 12px;
+  color: var(--ry-text-secondary);
+}
+
+/* 客户列 */
+.ry-order-customer {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ry-order-customer-name {
+  font-weight: 500;
+}
+.ry-order-contact {
+  font-size: 12px;
+  color: var(--ry-text-secondary);
+}
+
+/* 支付方式标签 */
+.ry-payment-tag {
+  font-size: 12px;
+  color: var(--ry-text-secondary);
+  background: var(--ry-bg);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* 退款中 */
+.status-refunding {
+  color: var(--ry-danger);
+  background: rgba(230, 76, 60, 0.08);
+}
+
+/* 详情弹窗网格 */
+.ry-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.ry-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ry-detail-label {
+  font-size: 12px;
+  color: var(--ry-text-secondary);
+}
+.ry-detail-value {
+  font-size: 14px;
+  color: var(--ry-text-primary);
+  font-weight: 500;
+}

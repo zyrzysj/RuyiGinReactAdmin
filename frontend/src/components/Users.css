@@ -1,0 +1,353 @@
+.ry-users {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 页面标题区 */
+.ry-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ry-page-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ry-primary-darkest);
+}
+
+/* 按钮 */
+.ry-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid var(--ry-border);
+  background: var(--ry-bg-card);
+  color: var(--ry-text-primary);
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+.ry-btn:hover { border-color: var(--ry-primary-light); color: var(--ry-primary-light); }
+.ry-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.ry-btn-primary {
+  background: var(--ry-primary-light);
+  border-color: var(--ry-primary-light);
+  color: white;
+}
+.ry-btn-primary:hover { background: var(--ry-primary); border-color: var(--ry-primary); color: white; }
+
+.ry-btn-danger {
+  color: var(--ry-danger);
+  border-color: var(--ry-danger);
+  background: rgba(230, 76, 60, 0.06);
+}
+.ry-btn-danger:hover { background: var(--ry-danger); color: white; }
+
+/* 工具栏 */
+.ry-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ry-search-field {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+  max-width: 320px;
+}
+.ry-search-field svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ry-text-secondary);
+}
+.ry-search-field input {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px 0 36px;
+  border: 1px solid var(--ry-border);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  outline: none;
+  background: var(--ry-bg-card);
+  color: var(--ry-text-primary);
+  transition: var(--transition);
+}
+.ry-search-field input:focus {
+  border-color: var(--ry-primary-light);
+  box-shadow: 0 0 0 3px rgba(45, 110, 207, 0.1);
+}
+
+.ry-toolbar select {
+  height: 36px;
+  padding: 0 28px 0 12px;
+  border: 1px solid var(--ry-border);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  background: var(--ry-bg-card);
+  color: var(--ry-text-primary);
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235a6a7a' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+}
+.ry-toolbar select:focus { border-color: var(--ry-primary-light); }
+
+/* 表格用户头像 */
+.ry-user-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ry-user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--ry-primary-light), var(--ry-primary));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.ry-user-name {
+  font-weight: 500;
+}
+
+/* 角色标签 */
+.ry-role-tag {
+  display: inline-block;
+  font-size: 12px;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+.role-admin {
+  color: var(--ry-danger);
+  background: rgba(230, 76, 60, 0.08);
+}
+.role-editor {
+  color: var(--ry-primary-light);
+  background: rgba(45, 110, 207, 0.08);
+}
+.role-viewer {
+  color: var(--ry-warning);
+  background: rgba(230, 162, 60, 0.08);
+}
+
+/* 状态点 */
+.ry-status-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+.ry-status-dot::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.ry-status-dot.active::before { background: var(--ry-success); }
+.ry-status-dot.disabled::before { background: var(--ry-text-secondary); }
+
+/* 操作按钮 */
+.ry-actions {
+  display: flex;
+  gap: 6px;
+}
+.ry-action-btn {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ry-border);
+  border-radius: var(--radius-sm);
+  background: var(--ry-bg-card);
+  color: var(--ry-text-secondary);
+  cursor: pointer;
+  transition: var(--transition);
+}
+.ry-action-btn:hover {
+  border-color: var(--ry-primary-light);
+  color: var(--ry-primary-light);
+  background: rgba(45, 110, 207, 0.04);
+}
+.ry-action-danger:hover {
+  border-color: var(--ry-danger);
+  color: var(--ry-danger);
+  background: rgba(230, 76, 60, 0.04);
+}
+
+/* 空状态 */
+.ry-table-empty {
+  text-align: center;
+  padding: 48px 20px !important;
+  color: var(--ry-text-secondary);
+}
+
+/* 分页 */
+.ry-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+}
+.ry-pagination-info {
+  font-size: 13px;
+  color: var(--ry-text-secondary);
+}
+.ry-pagination-btns {
+  display: flex;
+  gap: 4px;
+}
+.ry-pagination-btns button {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--ry-border);
+  border-radius: var(--radius-sm);
+  background: var(--ry-bg-card);
+  color: var(--ry-text-primary);
+  font-size: 13px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.ry-pagination-btns button:hover:not(:disabled):not(.active) {
+  border-color: var(--ry-primary-light);
+  color: var(--ry-primary-light);
+}
+.ry-pagination-btns button.active {
+  background: var(--ry-primary-light);
+  border-color: var(--ry-primary-light);
+  color: white;
+}
+.ry-pagination-btns button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* 复选框 */
+.ry-table input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--ry-primary-light);
+  cursor: pointer;
+}
+
+/* 弹窗 */
+.ry-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 24, 48, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(2px);
+}
+.ry-modal {
+  background: var(--ry-bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  width: 520px;
+  max-width: 90vw;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+.ry-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 0;
+}
+.ry-modal-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ry-primary-darkest);
+}
+.ry-modal-close {
+  background: none;
+  border: none;
+  color: var(--ry-text-secondary);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+}
+.ry-modal-close:hover {
+  background: var(--ry-bg);
+  color: var(--ry-text-primary);
+}
+.ry-modal-body {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.ry-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--ry-border-light);
+}
+
+/* 表单 */
+.ry-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ry-form-group label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ry-text-primary);
+}
+.ry-form-group label .required {
+  color: var(--ry-danger);
+}
+.ry-form-group input,
+.ry-form-group select,
+.ry-form-group textarea {
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--ry-border);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  outline: none;
+  background: var(--ry-bg-card);
+  color: var(--ry-text-primary);
+  transition: var(--transition);
+}
+.ry-form-group textarea {
+  height: auto;
+  padding: 10px 12px;
+  resize: vertical;
+}
+.ry-form-group input:focus,
+.ry-form-group select:focus,
+.ry-form-group textarea:focus {
+  border-color: var(--ry-primary-light);
+  box-shadow: 0 0 0 3px rgba(45, 110, 207, 0.1);
+}
+.ry-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}

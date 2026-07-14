@@ -1,0 +1,390 @@
+.ry-dashboard {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 100%;
+}
+
+/* 欢迎横幅 */
+.ry-welcome-banner {
+  background: linear-gradient(135deg, #0d1f3c 0%, #1a3a6b 50%, #0d1f3c 100%);
+  border-radius: var(--radius-lg);
+  padding: 24px 32px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(201, 168, 76, 0.15);
+}
+
+.ry-welcome-content {
+  position: relative;
+  z-index: 1;
+}
+
+.ry-welcome-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ry-gold-light);
+  margin-bottom: 8px;
+}
+
+.ry-welcome-desc {
+  font-size: 14px;
+  color: rgba(224, 232, 240, 0.7);
+}
+
+.ry-welcome-decoration {
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 200px;
+  height: 80px;
+}
+
+.ry-welcome-svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* 统计卡片 */
+.ry-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.ry-stat-card {
+  background: var(--ry-bg-card);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--ry-border-light);
+  transition: var(--transition);
+}
+
+.ry-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(45, 110, 207, 0.15);
+}
+
+.ry-stat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.ry-stat-label {
+  font-size: 13px;
+  color: var(--ry-text-secondary);
+}
+
+.ry-stat-change {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+.ry-stat-change.up {
+  color: var(--ry-success);
+  background: rgba(34, 166, 126, 0.08);
+}
+
+.ry-stat-change.down {
+  color: var(--ry-danger);
+  background: rgba(230, 76, 60, 0.08);
+}
+
+.ry-stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ry-primary-darkest);
+  line-height: 1.2;
+}
+
+/* 通用卡片 */
+.ry-card {
+  background: var(--ry-bg-card);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--ry-border-light);
+  overflow: hidden;
+}
+
+.ry-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--ry-border-light);
+}
+
+.ry-card-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ry-primary-darkest);
+}
+
+.ry-card-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.ry-card-action {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--ry-text-secondary);
+  transition: var(--transition);
+}
+
+.ry-card-action:hover {
+  color: var(--ry-primary);
+  background: rgba(45, 110, 207, 0.06);
+}
+
+.ry-card-action.active {
+  color: white;
+  background: var(--ry-primary-light);
+}
+
+.ry-card-link {
+  font-size: 13px;
+  color: var(--ry-primary-light);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.ry-card-link:hover {
+  color: var(--ry-primary);
+}
+
+/* 仪表盘两列布局 */
+.ry-dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 16px;
+}
+
+/* 柱状图 */
+.ry-chart-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.ry-chart-container {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+}
+
+.ry-bar-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  width: 100%;
+  height: 180px;
+  gap: 12px;
+}
+
+.ry-bar-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+}
+
+.ry-bar-wrapper {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.ry-bar {
+  width: 60%;
+  max-width: 40px;
+  background: linear-gradient(180deg, var(--ry-primary-lighter), var(--ry-primary-light));
+  border-radius: 4px 4px 0 0;
+  transition: var(--transition);
+  position: relative;
+  min-height: 8px;
+}
+
+.ry-bar:hover {
+  opacity: 0.85;
+}
+
+.ry-bar-tooltip {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ry-primary-darkest);
+  color: white;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: var(--transition);
+  pointer-events: none;
+}
+
+.ry-bar:hover .ry-bar-tooltip {
+  opacity: 1;
+}
+
+.ry-bar-label {
+  font-size: 12px;
+  color: var(--ry-text-secondary);
+}
+
+/* 快捷操作 */
+.ry-quick-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.ry-quick-actions {
+  padding: 16px 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.ry-quick-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 8px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: var(--transition);
+  background: var(--ry-bg);
+  border: 1px solid var(--ry-border-light);
+}
+
+.ry-quick-action:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+  border-color: var(--action-color);
+}
+
+.ry-quick-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  color: var(--action-color);
+  background: color-mix(in srgb, var(--action-color) 10%, transparent);
+}
+
+.ry-quick-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ry-text-secondary);
+}
+
+/* 订单表格 */
+.ry-table-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.ry-table-wrapper {
+  overflow-x: auto;
+  padding: 0;
+}
+
+.ry-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.ry-table thead {
+  background: var(--ry-bg);
+}
+
+.ry-table th {
+  padding: 12px 20px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--ry-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--ry-border-light);
+}
+
+.ry-table td {
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--ry-border-light);
+  color: var(--ry-text-primary);
+}
+
+.ry-table tbody tr:hover {
+  background: rgba(45, 110, 207, 0.02);
+}
+
+.ry-order-id {
+  font-family: 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+  font-weight: 600;
+  color: var(--ry-primary-light);
+  font-size: 12px;
+}
+
+.ry-amount {
+  font-weight: 600;
+  color: var(--ry-primary-darkest);
+}
+
+.ry-date {
+  color: var(--ry-text-secondary);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* 状态标签 */
+.ry-status-tag {
+  display: inline-block;
+  font-size: 12px;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+.status-completed {
+  color: var(--ry-success);
+  background: rgba(34, 166, 126, 0.08);
+}
+
+.status-processing {
+  color: var(--ry-primary-light);
+  background: rgba(45, 110, 207, 0.08);
+}
+
+.status-pending {
+  color: var(--ry-warning);
+  background: rgba(230, 162, 60, 0.08);
+}
+
+.status-cancelled {
+  color: var(--ry-danger);
+  background: rgba(230, 76, 60, 0.08);
+}
