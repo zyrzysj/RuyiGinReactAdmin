@@ -1,0 +1,125 @@
+/* ============================================================
+   Table — 表格组件
+   ============================================================ */
+.ry-ui-table-wrapper {
+  border: 1px solid var(--ry-border-subtle);
+  border-radius: var(--ry-radius-lg);
+  overflow: hidden;
+  background: var(--ry-bg-surface);
+}
+
+.ry-ui-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--ry-text-base);
+}
+
+.ry-ui-table thead {
+  background: var(--ry-gray-50);
+  border-bottom: 1px solid var(--ry-border-subtle);
+}
+
+.ry-ui-table__cell {
+  padding: var(--ry-space-3) var(--ry-space-4);
+  text-align: left;
+  border-bottom: 1px solid var(--ry-border-subtle);
+  color: var(--ry-text-primary);
+}
+
+.ry-ui-table thead .ry-ui-table__cell {
+  font-size: var(--ry-text-sm);
+  font-weight: var(--ry-weight-semibold);
+  color: var(--ry-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.ry-ui-table tbody tr:hover {
+  background: rgba(45, 110, 207, 0.02);
+}
+
+.ry-ui-table tbody tr:last-child .ry-ui-table__cell {
+  border-bottom: none;
+}
+
+.ry-ui-table__row--selected {
+  background: rgba(45, 110, 207, 0.04) !important;
+}
+
+/* Checkbox column */
+.ry-ui-table__check {
+  width: 40px;
+  text-align: center;
+}
+
+.ry-ui-table__check input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--ry-blue-500);
+  cursor: pointer;
+}
+
+/* Actions column */
+.ry-ui-table__actions {
+  white-space: nowrap;
+}
+
+.ry-ui-table__action-group {
+  display: flex;
+  gap: 6px;
+}
+
+.ry-ui-table__action-btn {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ry-border-default);
+  border-radius: var(--ry-radius-sm);
+  background: var(--ry-bg-surface);
+  color: var(--ry-text-tertiary);
+  cursor: pointer;
+  transition: all var(--ry-transition-fast);
+}
+
+.ry-ui-table__action-btn:hover {
+  border-color: var(--ry-blue-400);
+  color: var(--ry-blue-500);
+}
+
+.ry-ui-table__action-btn--danger:hover {
+  border-color: var(--ry-red-500);
+  color: var(--ry-red-500);
+}
+
+/* Loading state */
+.ry-ui-table__loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ry-space-3);
+  padding: var(--ry-space-12);
+  color: var(--ry-text-tertiary);
+}
+
+/* Size variants */
+.ry-ui-table--sm .ry-ui-table__cell { padding: var(--ry-space-2) var(--ry-space-3); font-size: var(--ry-text-sm); }
+.ry-ui-table--lg .ry-ui-table__cell { padding: var(--ry-space-4) var(--ry-space-5); }
+
+/* Glass variant */
+.ry-ui-table--glass {
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(12px);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .ry-ui-table--glass {
+  background: rgba(6, 24, 58, 0.35);
+}
+
+/* Dark mode */
+[data-theme="dark"] .ry-ui-table thead {
+  background: var(--ry-gray-100);
+}

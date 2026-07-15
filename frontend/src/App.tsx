@@ -14,6 +14,11 @@ export default function App() {
   return (
     <BrowserRouter>
       <div className="ry-app">
+        {/* Morphing blob decorations */}
+        <div className="ry-blob ry-blob-1" />
+        <div className="ry-blob ry-blob-2" />
+        <div className="ry-blob ry-blob-3" />
+
         <Header />
         <div className="ry-body">
           <Sidebar />

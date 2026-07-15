@@ -1,0 +1,193 @@
+/* ============================================================
+   如意设计系统 — 视觉特效
+   3D、辉光、渐变、毛玻璃背景装饰
+   ============================================================ */
+
+/* ----- Morphing Blob 基础 ----- */
+.ry-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.3;
+  pointer-events: none;
+  animation: ry-blob-morph 12s ease-in-out infinite;
+}
+
+.ry-blob-1 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, var(--ry-blue-400), transparent 70%);
+  top: -10%; left: -5%;
+  animation-delay: 0s;
+}
+
+.ry-blob-2 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, var(--ry-gold-400), transparent 70%);
+  bottom: -5%; right: -3%;
+  animation-delay: -4s;
+}
+
+.ry-blob-3 {
+  width: 250px; height: 250px;
+  background: radial-gradient(circle, var(--ry-green-400), transparent 70%);
+  top: 40%; right: 10%;
+  animation-delay: -8s;
+}
+
+@keyframes ry-blob-morph {
+  0%, 100% {
+    border-radius: 50% 50% 60% 40% / 50% 50% 40% 60%;
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    border-radius: 60% 40% 50% 50% / 40% 60% 50% 50%;
+    transform: translate(30px, -20px) scale(1.05);
+  }
+  50% {
+    border-radius: 40% 60% 40% 60% / 60% 40% 60% 40%;
+    transform: translate(-20px, 30px) scale(0.95);
+  }
+  75% {
+    border-radius: 50% 50% 40% 60% / 50% 60% 40% 50%;
+    transform: translate(20px, 10px) scale(1.02);
+  }
+}
+
+/* ----- 渐变边框 ----- */
+.ry-gradient-border {
+  position: relative;
+  border: none !important;
+}
+
+.ry-gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--ry-blue-400), var(--ry-gold-400), var(--ry-blue-500));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ----- 辉光效果 ----- */
+.ry-glow {
+  transition: box-shadow var(--ry-transition-normal);
+}
+
+.ry-glow-blue:hover {
+  box-shadow: 0 0 20px rgba(45, 110, 207, 0.3), 0 0 60px rgba(45, 110, 207, 0.1);
+}
+
+.ry-glow-gold:hover {
+  box-shadow: 0 0 20px rgba(201, 168, 76, 0.3), 0 0 60px rgba(201, 168, 76, 0.1);
+}
+
+/* ----- 径向辉光背景 ----- */
+.ry-radial-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.ry-radial-glow::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle at var(--ry-glow-x, 50%) var(--ry-glow-y, 50%),
+    rgba(74, 158, 255, 0.04) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+  transition: background var(--ry-transition-normal);
+}
+
+/* ----- 3D 卡片透视 ----- */
+.ry-3d-card {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.ry-3d-card-inner {
+  transition: transform var(--ry-transition-slow);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.ry-3d-card:hover .ry-3d-card-inner {
+  transform: rotateX(var(--ry-rotate-x, 0deg)) rotateY(var(--ry-rotate-y, 0deg));
+}
+
+/* ----- 渐变背景（全屏）----- */
+.ry-gradient-bg {
+  background:
+    radial-gradient(ellipse at 10% 20%, rgba(45, 110, 207, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 90% 80%, rgba(201, 168, 76, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(74, 158, 255, 0.04) 0%, transparent 50%);
+}
+
+.ry-gradient-bg-dark {
+  background:
+    radial-gradient(ellipse at 10% 20%, rgba(45, 110, 207, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 90% 80%, rgba(201, 168, 76, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(6, 24, 58, 0.3) 0%, transparent 50%);
+}
+
+/* ----- 数字科技网格背景 ----- */
+.ry-grid-bg {
+  background-image:
+    linear-gradient(rgba(45, 110, 207, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45, 110, 207, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ----- 文字渐变 ----- */
+.ry-text-gradient {
+  background: linear-gradient(135deg, var(--ry-blue-400), var(--ry-gold-400));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.ry-text-gradient-blue {
+  background: linear-gradient(135deg, var(--ry-blue-300), var(--ry-blue-600));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ----- 闪烁点（加载装饰）----- */
+.ry-dot-pulse {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ry-dot-pulse span {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--ry-color-info);
+  animation: ry-pulse 1.4s ease-in-out infinite;
+}
+
+.ry-dot-pulse span:nth-child(2) { animation-delay: 0.2s; }
+.ry-dot-pulse span:nth-child(3) { animation-delay: 0.4s; }
+
+/* ============================================================
+   暗色模式适配
+   ============================================================ */
+@media (prefers-color-scheme: dark) {
+  .ry-blob { opacity: 0.15; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ry-blob,
+  .ry-blob-1, .ry-blob-2, .ry-blob-3 {
+    animation: none !important;
+  }
+}

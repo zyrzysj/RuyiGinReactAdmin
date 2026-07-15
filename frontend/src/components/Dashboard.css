@@ -8,12 +8,16 @@
 
 /* 欢迎横幅 */
 .ry-welcome-banner {
-  background: linear-gradient(135deg, #0d1f3c 0%, #1a3a6b 50%, #0d1f3c 100%);
-  border-radius: var(--radius-lg);
+  background: var(--ry-glass-2-bg, rgba(13, 20, 40, 0.65));
+  backdrop-filter: blur(var(--ry-glass-2-blur, 16px));
+  -webkit-backdrop-filter: blur(var(--ry-glass-2-blur, 16px));
+  border: 1px solid var(--ry-glass-2-border, rgba(255, 255, 255, 0.06));
+  box-shadow: var(--ry-glass-2-shadow, 0 4px 20px rgba(0, 0, 0, 0.25)), var(--ry-inset-glass, inset 0 1px 0 rgba(255, 255, 255, 0.04));
+  border-radius: var(--ry-radius-xl, 16px);
   padding: 24px 32px;
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(201, 168, 76, 0.15);
+  min-height: 100px;
 }
 
 .ry-welcome-content {
@@ -24,7 +28,7 @@
 .ry-welcome-title {
   font-size: 22px;
   font-weight: 700;
-  color: var(--ry-gold-light);
+  color: var(--ry-purple-200, #b09dff);
   margin-bottom: 8px;
 }
 
@@ -55,12 +59,14 @@
 }
 
 .ry-stat-card {
-  background: var(--ry-bg-card);
-  border-radius: var(--radius-md);
+  background: var(--ry-glass-1-bg, rgba(255, 255, 255, 0.55));
+  backdrop-filter: blur(var(--ry-glass-1-blur, 8px));
+  -webkit-backdrop-filter: blur(var(--ry-glass-1-blur, 8px));
+  border: 1px solid var(--ry-glass-1-border, rgba(255, 255, 255, 0.06));
+  box-shadow: var(--ry-glass-1-shadow, 0 4px 20px rgba(0, 0, 0, 0.15)), var(--ry-inset-subtle, inset 0 1px 0 rgba(255, 255, 255, 0.03));
+  border-radius: var(--ry-radius-lg, 12px);
   padding: 20px 24px;
-  box-shadow: var(--shadow-sm);
-  border: 1px solid var(--ry-border-light);
-  transition: var(--transition);
+  transition: all var(--ry-duration-normal, 250ms) ease;
 }
 
 .ry-stat-card:hover {
@@ -110,10 +116,12 @@
 
 /* 通用卡片 */
 .ry-card {
-  background: var(--ry-bg-card);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  border: 1px solid var(--ry-border-light);
+  background: var(--ry-glass-1-bg, rgba(255, 255, 255, 0.55));
+  backdrop-filter: blur(var(--ry-glass-1-blur, 8px));
+  -webkit-backdrop-filter: blur(var(--ry-glass-1-blur, 8px));
+  border: 1px solid var(--ry-glass-1-border, rgba(255, 255, 255, 0.06));
+  box-shadow: var(--ry-glass-1-shadow, 0 4px 20px rgba(0, 0, 0, 0.15)), var(--ry-inset-subtle, inset 0 1px 0 rgba(255, 255, 255, 0.03));
+  border-radius: var(--ry-radius-lg, 12px);
   overflow: hidden;
 }
 

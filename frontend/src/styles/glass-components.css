@@ -1,0 +1,1220 @@
+/* ============================================================
+   星璃主题 — 玻璃拟态组件库 (Glassmorphism 2.0)
+   所有组件采用暗色优先 + 玻璃拟态设计
+   ============================================================ */
+
+/* ============================================================
+   1. 玻璃基础类
+   ============================================================ */
+
+/* --- 通用玻璃表面 --- */
+.ry-glass {
+  background: var(--ry-glass-1-bg);
+  backdrop-filter: blur(var(--ry-glass-1-blur));
+  -webkit-backdrop-filter: blur(var(--ry-glass-1-blur));
+  border: 1px solid var(--ry-glass-1-border);
+  box-shadow: var(--ry-glass-1-shadow), var(--ry-inset-subtle);
+  transition: var(--ry-transition-glass);
+}
+
+.ry-glass-medium {
+  background: var(--ry-glass-2-bg);
+  backdrop-filter: blur(var(--ry-glass-2-blur));
+  -webkit-backdrop-filter: blur(var(--ry-glass-2-blur));
+  border: 1px solid var(--ry-glass-2-border);
+  box-shadow: var(--ry-glass-2-shadow), var(--ry-inset-glass);
+}
+
+.ry-glass-strong {
+  background: var(--ry-glass-3-bg);
+  backdrop-filter: blur(var(--ry-glass-3-blur));
+  -webkit-backdrop-filter: blur(var(--ry-glass-3-blur));
+  border: 1px solid var(--ry-glass-3-border);
+  box-shadow: var(--ry-glass-3-shadow), var(--ry-inset-glass);
+}
+
+.ry-glass-frosted {
+  background: var(--ry-glass-4-bg);
+  backdrop-filter: blur(var(--ry-glass-4-blur));
+  -webkit-backdrop-filter: blur(var(--ry-glass-4-blur));
+  border: 1px solid var(--ry-glass-4-border);
+  box-shadow: var(--ry-glass-4-shadow);
+}
+
+/* --- 玻璃 + 渐变边框光晕 --- */
+.ry-glass-bordered {
+  position: relative;
+  background: var(--ry-glass-2-bg);
+  backdrop-filter: blur(var(--ry-glass-2-blur));
+  -webkit-backdrop-filter: blur(var(--ry-glass-2-blur));
+  box-shadow: var(--ry-glass-2-shadow), var(--ry-inset-glass);
+}
+
+.ry-glass-bordered::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--ry-glass-border-gradient);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* --- 玻璃悬浮状态 (Hover Lift) --- */
+.ry-glass:hover,
+.ry-glass-medium:hover {
+  background: rgba(22, 19, 41, 0.45);
+  border-color: rgba(107, 74, 240, 0.2);
+  box-shadow: var(--ry-glass-2-shadow), var(--ry-inset-glass), var(--ry-glow-primary);
+  transform: translateY(-1px);
+}
+
+/* --- 玻璃激活/选中状态 --- */
+.ry-glass-active {
+  background: rgba(107, 74, 240, 0.12);
+  border-color: rgba(107, 74, 240, 0.25);
+  box-shadow: var(--ry-glass-2-shadow), var(--ry-inset-glass), var(--ry-glow-primary);
+}
+
+
+/* ============================================================
+   2. 卡片系统 (Glass Card)
+   ============================================================ */
+
+.ry-glass-card {
+  background: var(--ry-glass-1-bg);
+  backdrop-filter: blur(var(--ry-glass-1-blur));
+  -webkit-backdrop-filter: blur(var(--ry-glass-1-blur));
+  border: 1px solid var(--ry-glass-1-border);
+  border-radius: var(--ry-radius-lg);
+  box-shadow: var(--ry-glass-1-shadow), var(--ry-inset-subtle);
+  transition: var(--ry-transition-glass);
+  overflow: hidden;
+}
+
+.ry-glass-card:hover {
+  background: rgba(22, 19, 41, 0.35);
+  border-color: rgba(107, 74, 240, 0.15);
+  box-shadow: var(--ry-glass-2-shadow), var(--ry-inset-glass), var(--ry-glow-primary);
+  transform: translateY(-2px);
+}
+
+.ry-glass-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--ry-space-5) var(--ry-space-6);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.ry-glass-card-title {
+  font-size: var(--ry-text-md);
+  font-weight: var(--ry-weight-semibold);
+  color: var(--ry-text-primary);
+  letter-spacing: var(--ry-tracking-tight);
+}
+
+.ry-glass-card-body {
+  padding: var(--ry-space-6);
+}
+
+.ry-glass-card-footer {
+  padding: var(--ry-space-4) var(--ry-space-6);
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ry-space-3);
+}
+
+/* --- 带光环装饰的卡片 --- */
+.ry-glass-card-accent {
+  position: relative;
+  overflow: hidden;
+}
+
+.ry-glass-card-accent::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--ry-purple-400),
+    var(--ry-teal-400),
+    var(--ry-rose-400),
+    transparent
+  );
+  opacity: 0.6;
+}
+
+.ry-glass-card-teal::after {
+  background: linear-gradient(90deg, transparent, var(--ry-teal-400), transparent);
+}
+
+.ry-glass-card-rose::after {
+  background: linear-gradient(90deg, transparent, var(--ry-rose-400), transparent);
+}
+
+/* --- 统计卡片 (Stat Card) --- */
+.ry-glass-stat {
+  background: var(--ry-glass-1-bg);
+  backdrop-filter: blur(var(--ry-glass-1-blur));
+  -webkit-backdrop-filter: blur(var(--ry-glass-1-blur));
+  border: 1px solid var(--ry-glass-1-border);
+  border-radius: var(--ry-radius-lg);
+  padding: var(--ry-space-6);
+  box-shadow: var(--ry-glass-1-shadow), var(--ry-inset-subtle);
+  transition: var(--ry-transition-glass);
+}
+
+.ry-glass-stat:hover {
+  border-color: rgba(107, 74, 240, 0.15);
+  box-shadow: var(--ry-glass-2-shadow), var(--ry-inset-glass), var(--ry-glow-primary);
+  transform: translateY(-2px);
+}
+
+.ry-glass-stat-label {
+  font-size: var(--ry-text-sm);
+  color: var(--ry-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: var(--ry-tracking-wide);
+  font-weight: var(--ry-weight-medium);
+}
+
+.ry-glass-stat-value {
+  font-size: var(--ry-text-3xl);
+  font-weight: var(--ry-weight-bold);
+  color: var(--ry-text-primary);
+  line-height: var(--ry-leading-tight);
+  margin-top: var(--ry-space-2);
+  letter-spacing: var(--ry-tracking-tight);
+}
+
+.ry-glass-stat-change {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--ry-text-sm);
+  font-weight: var(--ry-weight-semibold);
+  margin-top: var(--ry-space-2);
+}
+
+.ry-glass-stat-change.up {
+  color: var(--ry-color-accent);
+}
+
+.ry-glass-stat-change.down {
+  color: var(--ry-color-danger);
+}
+
+/* --- 欢迎横幅 (Welcome Banner) --- */
+.ry-glass-banner {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(107, 74, 240, 0.15) 0%,
+    rgba(0, 212, 170, 0.08) 50%,
+    rgba(107, 74, 240, 0.1) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--ry-radius-2xl);
+  padding: var(--ry-space-8) var(--ry-space-10);
+  overflow: hidden;
+}
+
+.ry-glass-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(800px circle at 20% 50%, rgba(107, 74, 240, 0.1), transparent 70%),
+    radial-gradient(600px circle at 80% 30%, rgba(0, 212, 170, 0.06), transparent 70%);
+  pointer-events: none;
+}
+
+.ry-glass-banner-title {
+  font-size: var(--ry-text-2xl);
+  font-weight: var(--ry-weight-bold);
+  color: var(--ry-text-primary);
+  letter-spacing: var(--ry-tracking-tight);
+  position: relative;
+  z-index: 1;
+}
+
+.ry-glass-banner-desc {
+  font-size: var(--ry-text-md);
+  color: var(--ry-text-secondary);
+  margin-top: var(--ry-space-2);
+  position: relative;
+  z-index: 1;
+}
+
+
+/* ============================================================
+   3. 按钮系统 (Glass Button)
+   ============================================================ */
+
+/* --- 玻璃按钮基类 --- */
+.ry-glass-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ry-space-2);
+  padding: var(--ry-space-3) var(--ry-space-5);
+  font-size: var(--ry-text-base);
+  font-weight: var(--ry-weight-medium);
+  font-family: var(--ry-font-sans);
+  border-radius: var(--ry-radius-md);
+  cursor: pointer;
+  transition: var(--ry-transition-glass);
+  white-space: nowrap;
+  user-select: none;
+  letter-spacing: var(--ry-tracking-normal);
+  line-height: 1;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ry-text-primary);
+}
+
+.ry-glass-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* --- 默认按钮 (玻璃 Default) --- */
+.ry-glass-btn-default {
+  background: var(--ry-glass-1-bg);
+  backdrop-filter: blur(var(--ry-glass-1-blur));
+  -webkit-backdrop-filter: blur(var(--ry-glass-1-blur));
+  border: 1px solid var(--ry-glass-1-border);
+  color: var(--ry-text-primary);
+  box-shadow: var(--ry-inset-subtle);
+}
+
+.ry-glass-btn-default:hover:not(:disabled) {
+  background: rgba(22, 19, 41, 0.45);
+  border-color: rgba(107, 74, 240, 0.2);
+  box-shadow: var(--ry-inset-glass), var(--ry-glow-primary);
+  transform: translateY(-1px);
+}
+
+/* --- 主要按钮 (Primary) --- */
+.ry-glass-btn-primary {
+  background: var(--ry-gradient-btn-primary);
+  color: #ffffff;
+  box-shadow: 0 2px 12px rgba(107, 74, 240, 0.3), var(--ry-inset-subtle);
+}
+
+.ry-glass-btn-primary:hover:not(:disabled) {
+  box-shadow: 0 4px 20px rgba(107, 74, 240, 0.4), var(--ry-inset-subtle);
+  transform: translateY(-1px);
+}
+
+.ry-glass-btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 1px 4px rgba(107, 74, 240, 0.3);
+}
+
+/* --- 强调按钮 (Accent / Teal) --- */
+.ry-glass-btn-accent {
+  background: var(--ry-gradient-btn-accent);
+  color: #ffffff;
+  box-shadow: 0 2px 12px rgba(0, 212, 170, 0.3), var(--ry-inset-subtle);
+}
+
+.ry-glass-btn-accent:hover:not(:disabled) {
+  box-shadow: 0 4px 20px rgba(0, 212, 170, 0.4);
+  transform: translateY(-1px);
+}
+
+/* --- 危险按钮 (Danger / Rose) --- */
+.ry-glass-btn-danger {
+  background: var(--ry-gradient-btn-rose);
+  color: #ffffff;
+  box-shadow: 0 2px 12px rgba(255, 92, 154, 0.3), var(--ry-inset-subtle);
+}
+
+.ry-glass-btn-danger:hover:not(:disabled) {
+  box-shadow: 0 4px 20px rgba(255, 92, 154, 0.4);
+  transform: translateY(-1px);
+}
+
+/* --- 幽灵按钮 (Ghost) --- */
+.ry-glass-btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ry-text-secondary);
+}
+
+.ry-glass-btn-ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ry-text-primary);
+}
+
+/* --- 按钮尺寸变体 --- */
+.ry-glass-btn-sm {
+  padding: var(--ry-space-2) var(--ry-space-4);
+  font-size: var(--ry-text-sm);
+  border-radius: var(--ry-radius-sm);
+}
+
+.ry-glass-btn-lg {
+  padding: var(--ry-space-4) var(--ry-space-7);
+  font-size: var(--ry-text-md);
+  border-radius: var(--ry-radius-lg);
+}
+
+.ry-glass-btn-icon {
+  padding: var(--ry-space-2);
+  min-width: 34px;
+  min-height: 34px;
+}
+
+.ry-glass-btn-icon.ry-glass-btn-sm {
+  padding: var(--ry-space-1);
+  min-width: 28px;
+  min-height: 28px;
+}
+
+
+/* ============================================================
+   4. 表单系统 (Glass Form)
+   ============================================================ */
+
+/* --- 玻璃输入框 --- */
+.ry-glass-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 var(--ry-space-4);
+  font-size: var(--ry-text-base);
+  font-family: var(--ry-font-sans);
+  color: var(--ry-text-primary);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--ry-radius-md);
+  outline: none;
+  transition: var(--ry-transition-glass);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.ry-glass-input::placeholder {
+  color: var(--ry-text-tertiary);
+  font-weight: var(--ry-weight-normal);
+}
+
+.ry-glass-input:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.ry-glass-input:focus {
+  border-color: rgba(107, 74, 240, 0.4);
+  background: rgba(107, 74, 240, 0.04);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.15),
+    0 0 0 3px rgba(107, 74, 240, 0.08);
+}
+
+.ry-glass-input:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* --- 输入框状态变体 --- */
+.ry-glass-input.error {
+  border-color: rgba(255, 92, 154, 0.4);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15),
+              0 0 0 3px rgba(255, 92, 154, 0.08);
+}
+
+.ry-glass-input.success {
+  border-color: rgba(0, 212, 170, 0.4);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15),
+              0 0 0 3px rgba(0, 212, 170, 0.08);
+}
+
+/* --- 文本域 --- */
+.ry-glass-textarea {
+  min-height: 90px;
+  padding: var(--ry-space-3) var(--ry-space-4);
+  resize: vertical;
+  line-height: var(--ry-leading-relaxed);
+}
+
+/* --- 玻璃选择框 --- */
+.ry-glass-select {
+  width: 100%;
+  height: 40px;
+  padding: 0 var(--ry-space-10) 0 var(--ry-space-4);
+  font-size: var(--ry-text-base);
+  font-family: var(--ry-font-sans);
+  color: var(--ry-text-primary);
+  background:
+    rgba(255, 255, 255, 0.03),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23949bb5' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--ry-radius-md);
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  transition: var(--ry-transition-glass);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.ry-glass-select:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.ry-glass-select:focus {
+  border-color: rgba(107, 74, 240, 0.4);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.15),
+    0 0 0 3px rgba(107, 74, 240, 0.08);
+}
+
+/* --- 表单标签 --- */
+.ry-glass-label {
+  display: block;
+  font-size: var(--ry-text-sm);
+  font-weight: var(--ry-weight-medium);
+  color: var(--ry-text-secondary);
+  margin-bottom: var(--ry-space-2);
+  letter-spacing: var(--ry-tracking-wide);
+}
+
+.ry-glass-label .required {
+  color: var(--ry-rose-400);
+  margin-left: 2px;
+}
+
+/* --- 表单组 --- */
+.ry-glass-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ry-space-2);
+}
+
+/* --- 表单帮助文字 --- */
+.ry-glass-form-help {
+  font-size: var(--ry-text-xs);
+  color: var(--ry-text-tertiary);
+  margin-top: var(--ry-space-1);
+}
+
+.ry-glass-form-help.error {
+  color: var(--ry-rose-400);
+}
+
+/* --- 表单行布局 --- */
+.ry-glass-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--ry-space-5);
+}
+
+/* --- 复选框 / 开关 --- */
+.ry-glass-checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--ry-space-3);
+  cursor: pointer;
+  font-size: var(--ry-text-base);
+  color: var(--ry-text-primary);
+}
+
+.ry-glass-checkbox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ry-purple-400);
+  cursor: pointer;
+  border-radius: var(--ry-radius-xs);
+  transition: var(--ry-transition-fast);
+}
+
+/* --- 搜索框 (玻璃风格) --- */
+.ry-glass-search {
+  position: relative;
+  width: 100%;
+}
+
+.ry-glass-search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ry-text-tertiary);
+  pointer-events: none;
+}
+
+.ry-glass-search-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 40px 0 42px;
+  font-size: var(--ry-text-base);
+  font-family: var(--ry-font-sans);
+  color: var(--ry-text-primary);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--ry-radius-full);
+  outline: none;
+  transition: var(--ry-transition-glass);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.ry-glass-search-input::placeholder {
+  color: var(--ry-text-tertiary);
+}
+
+.ry-glass-search-input:focus {
+  border-color: rgba(107, 74, 240, 0.35);
+  background: rgba(107, 74, 240, 0.04);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.15),
+    0 0 0 3px rgba(107, 74, 240, 0.08);
+}
+
+.ry-glass-search-shortcut {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+  color: var(--ry-text-tertiary);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 2px 6px;
+  border-radius: var(--ry-radius-xs);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
+
+
+/* ============================================================
+   5. 表格系统 (Glass Table)
+   ============================================================ */
+
+.ry-glass-table-wrapper {
+  overflow-x: auto;
+  border-radius: var(--ry-radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: var(--ry-glass-1-bg);
+  backdrop-filter: blur(var(--ry-glass-1-blur));
+  -webkit-backdrop-filter: blur(var(--ry-glass-1-blur));
+}
+
+.ry-glass-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--ry-text-base);
+}
+
+.ry-glass-table thead {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.ry-glass-table th {
+  padding: var(--ry-space-4) var(--ry-space-5);
+  text-align: left;
+  font-weight: var(--ry-weight-semibold);
+  font-size: var(--ry-text-xs);
+  color: var(--ry-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: var(--ry-tracking-wide);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  white-space: nowrap;
+}
+
+.ry-glass-table td {
+  padding: var(--ry-space-4) var(--ry-space-5);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  color: var(--ry-text-primary);
+  font-size: var(--ry-text-base);
+}
+
+.ry-glass-table tbody tr {
+  transition: var(--ry-transition-fast);
+}
+
+.ry-glass-table tbody tr:hover {
+  background: rgba(107, 74, 240, 0.04);
+}
+
+.ry-glass-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* --- 状态标签 (Status Tag) --- */
+.ry-glass-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--ry-text-sm);
+  font-weight: var(--ry-weight-medium);
+  padding: 3px 12px;
+  border-radius: var(--ry-radius-full);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.ry-glass-status::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.ry-glass-status.completed,
+.ry-glass-status.active,
+.ry-glass-status.success {
+  color: var(--ry-color-accent);
+  background: rgba(0, 212, 170, 0.08);
+  border-color: rgba(0, 212, 170, 0.12);
+}
+
+.ry-glass-status.completed::before,
+.ry-glass-status.active::before,
+.ry-glass-status.success::before {
+  background: var(--ry-color-accent);
+  box-shadow: 0 0 6px rgba(0, 212, 170, 0.4);
+}
+
+.ry-glass-status.processing,
+.ry-glass-status.info {
+  color: var(--ry-purple-300);
+  background: rgba(107, 74, 240, 0.08);
+  border-color: rgba(107, 74, 240, 0.12);
+}
+
+.ry-glass-status.processing::before,
+.ry-glass-status.info::before {
+  background: var(--ry-purple-400);
+  box-shadow: 0 0 6px rgba(107, 74, 240, 0.4);
+}
+
+.ry-glass-status.pending,
+.ry-glass-status.warning {
+  color: var(--ry-amber-300);
+  background: rgba(245, 176, 32, 0.08);
+  border-color: rgba(245, 176, 32, 0.12);
+}
+
+.ry-glass-status.pending::before,
+.ry-glass-status.warning::before {
+  background: var(--ry-amber-400);
+  box-shadow: 0 0 6px rgba(245, 176, 32, 0.4);
+}
+
+.ry-glass-status.cancelled,
+.ry-glass-status.disabled,
+.ry-glass-status.danger {
+  color: var(--ry-rose-300);
+  background: rgba(255, 92, 154, 0.08);
+  border-color: rgba(255, 92, 154, 0.12);
+}
+
+.ry-glass-status.cancelled::before,
+.ry-glass-status.disabled::before,
+.ry-glass-status.danger::before {
+  background: var(--ry-rose-400);
+  box-shadow: 0 0 6px rgba(255, 92, 154, 0.4);
+}
+
+
+/* ============================================================
+   6. 模态框 (Glass Modal)
+   ============================================================ */
+
+.ry-glass-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--ry-bg-overlay);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--ry-z-modal);
+  animation: ry-fade-in 200ms var(--ry-ease-in-out);
+}
+
+.ry-glass-modal {
+  background: var(--ry-glass-2-bg);
+  backdrop-filter: blur(var(--ry-glass-2-blur));
+  -webkit-backdrop-filter: blur(var(--ry-glass-2-blur));
+  border: 1px solid var(--ry-glass-2-border);
+  border-radius: var(--ry-radius-2xl);
+  box-shadow: var(--ry-glass-2-shadow), var(--ry-inset-glass), var(--ry-glow-primary);
+  width: 520px;
+  max-width: 90vw;
+  max-height: 80vh;
+  overflow-y: auto;
+  animation: ry-modal-in 300ms var(--ry-ease-out-quint);
+}
+
+.ry-glass-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--ry-space-6) var(--ry-space-7) 0;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.ry-glass-modal-header h3 {
+  font-size: var(--ry-text-lg);
+  font-weight: var(--ry-weight-semibold);
+  color: var(--ry-text-primary);
+  letter-spacing: var(--ry-tracking-tight);
+}
+
+.ry-glass-modal-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--ry-radius-full);
+  color: var(--ry-text-tertiary);
+  cursor: pointer;
+  transition: var(--ry-transition-fast);
+}
+
+.ry-glass-modal-close:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ry-text-primary);
+}
+
+.ry-glass-modal-body {
+  padding: var(--ry-space-6) var(--ry-space-7);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ry-space-5);
+}
+
+.ry-glass-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--ry-space-3);
+  padding: var(--ry-space-5) var(--ry-space-7);
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  position: sticky;
+  bottom: 0;
+}
+
+
+/* ============================================================
+   7. 侧边栏 & 导航 (Glass Sidebar / Nav)
+   ============================================================ */
+
+.ry-glass-sidebar {
+  background: var(--ry-glass-1-bg);
+  backdrop-filter: blur(var(--ry-glass-1-blur));
+  -webkit-backdrop-filter: blur(var(--ry-glass-1-blur));
+  border-right: 1px solid var(--ry-glass-1-border);
+  width: var(--ry-sidebar-width);
+  min-width: var(--ry-sidebar-width);
+  display: flex;
+  flex-direction: column;
+  transition: var(--ry-transition-glass);
+}
+
+.ry-glass-nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--ry-space-3);
+  padding: var(--ry-space-3) var(--ry-space-4);
+  border-radius: var(--ry-radius-md);
+  color: var(--ry-text-secondary);
+  text-decoration: none;
+  font-size: var(--ry-text-md);
+  transition: var(--ry-transition-normal);
+  cursor: pointer;
+  position: relative;
+}
+
+.ry-glass-nav-item:hover {
+  color: var(--ry-text-primary);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.ry-glass-nav-item.active {
+  color: var(--ry-text-primary);
+  background: rgba(107, 74, 240, 0.1);
+  box-shadow: inset 2px 0 0 rgba(107, 74, 240, 0.6);
+}
+
+.ry-glass-nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.ry-glass-nav-label {
+  flex: 1;
+}
+
+.ry-glass-nav-badge {
+  background: var(--ry-gradient-btn-rose);
+  color: #fff;
+  font-size: 10px;
+  font-weight: var(--ry-weight-bold);
+  padding: 1px 7px;
+  border-radius: var(--ry-radius-full);
+  min-width: 20px;
+  text-align: center;
+  box-shadow: 0 0 8px rgba(255, 92, 154, 0.3);
+}
+
+
+/* ============================================================
+   8. 头部 (Glass Header)
+   ============================================================ */
+
+.ry-glass-header {
+  height: var(--ry-header-height);
+  background: var(--ry-glass-2-bg);
+  backdrop-filter: blur(var(--ry-glass-2-blur));
+  -webkit-backdrop-filter: blur(var(--ry-glass-2-blur));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--ry-space-6);
+  position: relative;
+  z-index: var(--ry-z-sticky);
+  flex-shrink: 0;
+  box-shadow: var(--ry-inset-subtle);
+}
+
+.ry-glass-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(107, 74, 240, 0.2), rgba(0, 212, 170, 0.15), transparent);
+  opacity: 0.5;
+}
+
+.ry-glass-logo-text {
+  font-size: var(--ry-text-xl);
+  font-weight: var(--ry-weight-bold);
+  background: var(--ry-gradient-text-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 2px;
+}
+
+.ry-glass-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background: var(--ry-gradient-btn-primary);
+  border-radius: var(--ry-radius-full);
+  color: #fff;
+  font-size: var(--ry-text-md);
+  font-weight: var(--ry-weight-semibold);
+  cursor: pointer;
+  transition: var(--ry-transition-normal);
+  box-shadow: 0 0 12px rgba(107, 74, 240, 0.2);
+}
+
+.ry-glass-avatar:hover {
+  box-shadow: 0 0 20px rgba(107, 74, 240, 0.35);
+  transform: scale(1.05);
+}
+
+.ry-glass-notification {
+  position: relative;
+  color: var(--ry-text-secondary);
+  cursor: pointer;
+  transition: var(--ry-transition-fast);
+  padding: 6px;
+  border-radius: var(--ry-radius-full);
+}
+
+.ry-glass-notification:hover {
+  color: var(--ry-purple-300);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.ry-glass-notification-dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 7px;
+  height: 7px;
+  background: var(--ry-rose-400);
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(255, 92, 154, 0.5);
+}
+
+
+/* ============================================================
+   9. 分页 (Glass Pagination)
+   ============================================================ */
+
+.ry-glass-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--ry-space-4) 0;
+}
+
+.ry-glass-pagination-info {
+  font-size: var(--ry-text-sm);
+  color: var(--ry-text-tertiary);
+}
+
+.ry-glass-pagination-btns {
+  display: flex;
+  gap: var(--ry-space-2);
+}
+
+.ry-glass-pagination-btns button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 var(--ry-space-3);
+  font-size: var(--ry-text-base);
+  font-family: var(--ry-font-sans);
+  color: var(--ry-text-secondary);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: var(--ry-radius-md);
+  cursor: pointer;
+  transition: var(--ry-transition-fast);
+}
+
+.ry-glass-pagination-btns button:hover:not(:disabled):not(.active) {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: var(--ry-text-primary);
+}
+
+.ry-glass-pagination-btns button.active {
+  background: rgba(107, 74, 240, 0.15);
+  border-color: rgba(107, 74, 240, 0.25);
+  color: var(--ry-purple-300);
+  font-weight: var(--ry-weight-semibold);
+  box-shadow: 0 0 12px rgba(107, 74, 240, 0.15);
+}
+
+.ry-glass-pagination-btns button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+
+/* ============================================================
+   10. 标签/导航标签 (Glass Tabs)
+   ============================================================ */
+
+.ry-glass-tabs {
+  display: flex;
+  gap: var(--ry-space-1);
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: var(--ry-radius-lg);
+  padding: var(--ry-space-1);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.ry-glass-tab {
+  display: flex;
+  align-items: center;
+  gap: var(--ry-space-2);
+  padding: var(--ry-space-2) var(--ry-space-4);
+  border: none;
+  background: transparent;
+  border-radius: var(--ry-radius-md);
+  color: var(--ry-text-tertiary);
+  font-size: var(--ry-text-sm);
+  font-family: var(--ry-font-sans);
+  font-weight: var(--ry-weight-medium);
+  cursor: pointer;
+  transition: var(--ry-transition-fast);
+  white-space: nowrap;
+}
+
+.ry-glass-tab:hover {
+  color: var(--ry-text-secondary);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.ry-glass-tab.active {
+  color: var(--ry-text-primary);
+  background: var(--ry-glass-1-bg);
+  box-shadow: var(--ry-inset-subtle);
+}
+
+
+/* ============================================================
+   11. 视图切换 (Glass View Toggle)
+   ============================================================ */
+
+.ry-glass-view-toggle {
+  display: flex;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: var(--ry-radius-md);
+  overflow: hidden;
+}
+
+.ry-glass-view-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--ry-space-2) var(--ry-space-3);
+  border: none;
+  background: transparent;
+  color: var(--ry-text-tertiary);
+  cursor: pointer;
+  transition: var(--ry-transition-fast);
+}
+
+.ry-glass-view-btn:hover {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ry-text-secondary);
+}
+
+.ry-glass-view-btn.active {
+  background: var(--ry-glass-1-bg);
+  color: var(--ry-text-primary);
+  box-shadow: var(--ry-inset-subtle);
+}
+
+.ry-glass-view-btn + .ry-glass-view-btn {
+  border-left: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+
+/* ============================================================
+   12. 工具类 (Utilities)
+   ============================================================ */
+
+/* --- 混合模式纹理 (减少透明重叠的视觉浑浊) --- */
+.ry-blend-clear {
+  background-blend-mode: overlay;
+}
+
+.ry-text-gradient {
+  background: var(--ry-gradient-text-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.ry-text-gradient-purple {
+  background: linear-gradient(135deg, var(--ry-purple-300), var(--ry-purple-400));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.ry-text-gradient-teal {
+  background: linear-gradient(135deg, var(--ry-teal-300), var(--ry-teal-400));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* --- 辉光辅助 --- */
+.ry-glow-border-primary {
+  box-shadow: 0 0 0 1px rgba(107, 74, 240, 0.3), 0 0 16px rgba(107, 74, 240, 0.1);
+}
+
+.ry-glow-border-accent {
+  box-shadow: 0 0 0 1px rgba(0, 212, 170, 0.3), 0 0 16px rgba(0, 212, 170, 0.1);
+}
+
+
+/* ============================================================
+   13. 动画关键帧
+   ============================================================ */
+
+@keyframes ry-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ry-modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes ry-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ry-glow-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes ry-shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+
+/* ============================================================
+   14. 滚动条美化 (暗色版)
+   ============================================================ */
+
+.ry-glass-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.ry-glass-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ry-glass-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(148, 155, 181, 0.15);
+  border-radius: 3px;
+}
+
+.ry-glass-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 155, 181, 0.25);
+}

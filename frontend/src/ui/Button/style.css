@@ -1,0 +1,135 @@
+/* ============================================================
+   Button — 按钮组件
+   ============================================================ */
+.ry-ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: var(--ry-radius-md);
+  font-weight: var(--ry-weight-medium);
+  cursor: pointer;
+  transition: all var(--ry-transition-fast);
+  white-space: nowrap;
+  outline: none;
+  font-family: inherit;
+  line-height: 1;
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.ry-ui-btn:focus-visible {
+  box-shadow: 0 0 0 3px rgba(45, 110, 207, 0.25);
+}
+
+.ry-ui-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* 尺寸 */
+.ry-ui-btn--sm { height: 28px; padding: 0 12px; font-size: var(--ry-text-sm); border-radius: var(--ry-radius-sm); }
+.ry-ui-btn--md { height: 34px; padding: 0 16px; font-size: var(--ry-text-base); }
+.ry-ui-btn--lg { height: 40px; padding: 0 24px; font-size: var(--ry-text-md); }
+
+/* Primary */
+.ry-ui-btn--primary {
+  background: linear-gradient(135deg, var(--ry-blue-500), var(--ry-blue-600));
+  border-color: var(--ry-blue-500);
+  color: white;
+}
+
+.ry-ui-btn--primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--ry-blue-400), var(--ry-blue-500));
+  box-shadow: 0 4px 14px rgba(45, 110, 207, 0.35);
+  transform: translateY(-1px);
+}
+
+.ry-ui-btn--primary:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* Secondary */
+.ry-ui-btn--secondary {
+  background: var(--ry-bg-surface);
+  border-color: var(--ry-border-default);
+  color: var(--ry-text-primary);
+}
+
+.ry-ui-btn--secondary:hover:not(:disabled) {
+  border-color: var(--ry-blue-400);
+  color: var(--ry-blue-500);
+  background: rgba(45, 110, 207, 0.03);
+}
+
+/* Danger */
+.ry-ui-btn--danger {
+  background: rgba(230, 76, 60, 0.06);
+  border-color: var(--ry-red-500);
+  color: var(--ry-red-500);
+}
+
+.ry-ui-btn--danger:hover:not(:disabled) {
+  background: var(--ry-red-500);
+  color: white;
+  box-shadow: 0 4px 14px rgba(230, 76, 60, 0.3);
+}
+
+/* Ghost */
+.ry-ui-btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ry-text-secondary);
+}
+
+.ry-ui-btn--ghost:hover:not(:disabled) {
+  background: var(--ry-gray-100);
+  color: var(--ry-text-primary);
+}
+
+/* Glass */
+.ry-ui-btn--glass {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  border-color: rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.ry-ui-btn--glass:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Loading spinner */
+.ry-ui-btn--loading .ry-ui-btn__text,
+.ry-ui-btn--loading .ry-ui-btn__icon {
+  opacity: 0.7;
+}
+
+.ry-ui-btn__spinner {
+  display: flex;
+  align-items: center;
+}
+
+.ry-ui-btn__spinner i {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: ry-spin 0.6s linear infinite;
+}
+
+/* 暗色模式 */
+[data-theme="dark"] .ry-ui-btn--secondary {
+  background: var(--ry-bg-surface);
+  border-color: var(--ry-border-default);
+}
+
+[data-theme="dark"] .ry-ui-btn--ghost:hover:not(:disabled) {
+  background: var(--ry-gray-200);
+}

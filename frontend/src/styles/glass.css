@@ -1,0 +1,152 @@
+/* ============================================================
+   玻璃拟态 2.0 — Glassmorphism Utilities
+   使用方式：class="ry-glass" 或 class="ry-glass-sm ry-glass-dark"
+   ============================================================ */
+
+/* ----- 基础玻璃层 ----- */
+.ry-glass {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.ry-glass-strong {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(32px) saturate(200%);
+  -webkit-backdrop-filter: blur(32px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.ry-glass-light {
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ----- 暗色玻璃 ----- */
+.ry-glass-dark {
+  background: rgba(6, 24, 58, 0.55);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ry-glass-dark-strong {
+  background: rgba(6, 24, 58, 0.75);
+  backdrop-filter: blur(28px) saturate(200%);
+  -webkit-backdrop-filter: blur(28px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ry-glass-dark-light {
+  background: rgba(6, 24, 58, 0.35);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ----- 有色玻璃 ----- */
+.ry-glass-blue {
+  background: rgba(45, 110, 207, 0.15);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(45, 110, 207, 0.2);
+}
+
+.ry-glass-gold {
+  background: rgba(201, 168, 76, 0.12);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(201, 168, 76, 0.15);
+}
+
+/* ----- 玻璃卡片悬浮效果 ----- */
+.ry-glass,
+.ry-glass-strong,
+.ry-glass-light,
+.ry-glass-dark,
+.ry-glass-dark-strong,
+.ry-glass-dark-light,
+.ry-glass-blue,
+.ry-glass-gold {
+  transition: all var(--ry-transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 光泽扫光效果 */
+.ry-glass::before,
+.ry-glass-strong::before,
+.ry-glass-dark::before,
+.ry-glass-dark-strong::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.04),
+    transparent
+  );
+  transition: left 0.7s ease;
+  pointer-events: none;
+}
+
+.ry-glass:hover::before,
+.ry-glass-strong:hover::before,
+.ry-glass-dark:hover::before,
+.ry-glass-dark-strong:hover::before {
+  left: 150%;
+}
+
+/* ----- 玻璃卡片变量（用于 JS 动态控制）----- */
+.glass-card {
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-blur: 20px;
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-shine: rgba(255, 255, 255, 0.04);
+}
+
+.glass-card-dark {
+  --glass-bg: rgba(6, 24, 58, 0.55);
+  --glass-blur: 20px;
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shine: rgba(255, 255, 255, 0.04);
+}
+
+/* ----- 暗色模式适配 ----- */
+@media (prefers-color-scheme: dark) {
+  .ry-glass {
+    background: rgba(18, 26, 40, 0.55);
+    border-color: rgba(255, 255, 255, 0.06);
+  }
+  .ry-glass-strong {
+    background: rgba(18, 26, 40, 0.72);
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+  .ry-glass-light {
+    background: rgba(18, 26, 40, 0.35);
+    border-color: rgba(255, 255, 255, 0.04);
+  }
+}
+
+/* ----- 无障碍：减少透明模式 ----- */
+@media (prefers-reduced-transparency: reduce) {
+  .ry-glass,
+  .ry-glass-strong,
+  .ry-glass-light,
+  .ry-glass-dark,
+  .ry-glass-dark-strong,
+  .ry-glass-dark-light,
+  .ry-glass-blue,
+  .ry-glass-gold {
+    background: var(--ry-bg-surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

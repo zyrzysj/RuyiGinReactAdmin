@@ -1,0 +1,82 @@
+/* ============================================================
+   Card — 卡片容器
+   ============================================================ */
+.ry-ui-card {
+  background: var(--ry-bg-surface);
+  border: 1px solid var(--ry-border-subtle);
+  border-radius: var(--ry-radius-lg);
+  box-shadow: var(--ry-shadow-xs);
+  transition: all var(--ry-transition-normal);
+}
+
+.ry-ui-card:hover {
+  box-shadow: var(--ry-shadow-sm);
+}
+
+/* Variants */
+.ry-ui-card--glass {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.ry-ui-card--glass-dark {
+  background: rgba(6, 24, 58, 0.55);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Header */
+.ry-ui-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ry-space-4);
+}
+
+.ry-ui-card--pad-md .ry-ui-card__header { padding: var(--ry-space-4) var(--ry-space-5) 0; }
+.ry-ui-card--pad-sm .ry-ui-card__header { padding: var(--ry-space-3) var(--ry-space-4) 0; }
+.ry-ui-card--pad-lg .ry-ui-card__header { padding: var(--ry-space-5) var(--ry-space-6) 0; }
+.ry-ui-card--pad-none .ry-ui-card__header { padding: var(--ry-space-4) var(--ry-space-5) 0; }
+
+.ry-ui-card__head-left {
+  display: flex;
+  align-items: center;
+  gap: var(--ry-space-3);
+}
+
+.ry-ui-card__title {
+  font-size: var(--ry-text-md);
+  font-weight: var(--ry-weight-semibold);
+  color: var(--ry-text-primary);
+  margin: 0;
+}
+
+.ry-ui-card__subtitle {
+  font-size: var(--ry-text-xs);
+  color: var(--ry-text-tertiary);
+}
+
+.ry-ui-card__extra {
+  display: flex;
+  align-items: center;
+  gap: var(--ry-space-2);
+}
+
+/* Body */
+.ry-ui-card--pad-md .ry-ui-card__body { padding: var(--ry-space-5); }
+.ry-ui-card--pad-sm .ry-ui-card__body { padding: var(--ry-space-4); }
+.ry-ui-card--pad-lg .ry-ui-card__body { padding: var(--ry-space-6); }
+.ry-ui-card--pad-none .ry-ui-card__body { padding: 0; }
+
+/* Dark mode */
+[data-theme="dark"] .ry-ui-card--glass {
+  background: rgba(18, 26, 40, 0.55);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="dark"] .ry-ui-card--glass-dark {
+  background: rgba(6, 24, 58, 0.7);
+}

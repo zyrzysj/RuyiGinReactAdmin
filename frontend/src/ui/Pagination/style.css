@@ -1,0 +1,65 @@
+/* ============================================================
+   Pagination — 分页器
+   ============================================================ */
+.ry-ui-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--ry-space-3) 0;
+}
+
+.ry-ui-pagination__info {
+  font-size: var(--ry-text-sm);
+  color: var(--ry-text-tertiary);
+}
+
+.ry-ui-pagination__btns {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ry-ui-pagination__btn {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ry-border-default);
+  border-radius: var(--ry-radius-sm);
+  background: var(--ry-bg-surface);
+  color: var(--ry-text-primary);
+  font-size: var(--ry-text-sm);
+  cursor: pointer;
+  transition: all var(--ry-transition-fast);
+  font-family: inherit;
+}
+
+.ry-ui-pagination__btn:hover:not(:disabled):not(.active) {
+  border-color: var(--ry-blue-400);
+  color: var(--ry-blue-500);
+}
+
+.ry-ui-pagination__btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ry-ui-pagination__btn.active {
+  background: var(--ry-blue-500);
+  border-color: var(--ry-blue-500);
+  color: white;
+  font-weight: var(--ry-weight-semibold);
+}
+
+.ry-ui-pagination__num {
+  font-weight: var(--ry-weight-medium);
+}
+
+.ry-ui-pagination__ellipsis {
+  width: 24px;
+  text-align: center;
+  color: var(--ry-text-tertiary);
+  font-size: var(--ry-text-sm);
+}

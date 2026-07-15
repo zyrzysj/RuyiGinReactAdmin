@@ -1,0 +1,125 @@
+/* ============================================================
+   如意设计系统 — 动画与关键帧
+   ============================================================ */
+
+/* ----- 淡入 ----- */
+@keyframes ry-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ----- 上滑淡入 ----- */
+@keyframes ry-slide-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ----- 下滑淡入 ----- */
+@keyframes ry-slide-down {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ----- 左滑淡入 ----- */
+@keyframes ry-slide-left {
+  from { opacity: 0; transform: translateX(12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ----- 右滑淡入 ----- */
+@keyframes ry-slide-right {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ----- 缩放淡入（弹窗）----- */
+@keyframes ry-scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ----- 缩放淡出 ----- */
+@keyframes ry-scale-out {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(0.95); }
+}
+
+/* ----- 呼吸脉冲 ----- */
+@keyframes ry-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.6; }
+}
+
+/* ----- 旋转加载 ----- */
+@keyframes ry-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ----- 光泽扫光 ----- */
+@keyframes ry-shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+/* ----- 柔和呼吸（用于背景元素）----- */
+@keyframes ry-breathe {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50%      { transform: scale(1.05); opacity: 0.8; }
+}
+
+/* ----- Toast 滑入通知 ----- */
+@keyframes ry-toast-in {
+  from { opacity: 0; transform: translateX(100%) scale(0.9); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+/* ----- Toast 滑出 ----- */
+@keyframes ry-toast-out {
+  from { opacity: 1; transform: translateX(0) scale(1); }
+  to   { opacity: 0; transform: translateX(100%) scale(0.9); }
+}
+
+/* ----- Skeleton 闪烁 ----- */
+@keyframes ry-skeleton {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ============================================================
+   实用动画类
+   ============================================================ */
+.ry-anim-fade-in    { animation: ry-fade-in var(--ry-transition-normal) ease both; }
+.ry-anim-slide-up   { animation: ry-slide-up var(--ry-transition-normal) ease both; }
+.ry-anim-slide-down { animation: ry-slide-down var(--ry-transition-normal) ease both; }
+.ry-anim-scale-in   { animation: ry-scale-in var(--ry-transition-normal) ease both; }
+.ry-anim-spin       { animation: ry-spin 1s linear infinite; }
+
+/* 交错动画 — 用于列表子项 */
+.ry-anim-stagger > * {
+  opacity: 0;
+  animation: ry-slide-up var(--ry-transition-slow) ease both;
+}
+
+.ry-anim-stagger > *:nth-child(1)  { animation-delay: 0.00s; }
+.ry-anim-stagger > *:nth-child(2)  { animation-delay: 0.04s; }
+.ry-anim-stagger > *:nth-child(3)  { animation-delay: 0.08s; }
+.ry-anim-stagger > *:nth-child(4)  { animation-delay: 0.12s; }
+.ry-anim-stagger > *:nth-child(5)  { animation-delay: 0.16s; }
+.ry-anim-stagger > *:nth-child(6)  { animation-delay: 0.20s; }
+.ry-anim-stagger > *:nth-child(7)  { animation-delay: 0.24s; }
+.ry-anim-stagger > *:nth-child(8)  { animation-delay: 0.28s; }
+.ry-anim-stagger > *:nth-child(9)  { animation-delay: 0.32s; }
+.ry-anim-stagger > *:nth-child(10) { animation-delay: 0.36s; }
+
+/* ----- Reduces motion ----- */
+@media (prefers-reduced-motion: reduce) {
+  .ry-anim-fade-in,
+  .ry-anim-slide-up,
+  .ry-anim-slide-down,
+  .ry-anim-scale-in,
+  .ry-anim-stagger > * {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}

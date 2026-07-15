@@ -1,0 +1,367 @@
+/* ============================================================
+   星璃 (Stellar Glass) — 2026 视觉主题
+   设计语汇：深空暗色 × 玻璃拟态 × 有机动效 × 渐变光晕
+   ============================================================
+   基于 tokens.css 扩展，提供完整的 2026 风格变量体系。
+   采用 Dark Mode First 策略，默认即为暗色。
+   ============================================================ */
+
+/* ===== 1. 色板 — 星云紫 (Nebula Violet) ===== */
+:root {
+  /* ----- 主色：星云紫 (Primary) ----- */
+  --ry-purple-50:  #f0edff;
+  --ry-purple-100: #d4ccff;
+  --ry-purple-200: #b09dff;
+  --ry-purple-300: #8b6df7;
+  --ry-purple-400: #6d4af0;
+  --ry-purple-500: #5b3cc4;
+  --ry-purple-600: #4a2ea3;
+  --ry-purple-700: #36217a;
+  --ry-purple-800: #221452;
+  --ry-purple-900: #10092e;
+
+  /* ----- 辅色：极光青 (Aurora Teal / Accent) ----- */
+  --ry-teal-50:   #e6fcf5;
+  --ry-teal-100:  #b3f5e0;
+  --ry-teal-200:  #7aedc8;
+  --ry-teal-300:  #3ddfb0;
+  --ry-teal-400:  #00d4aa;
+  --ry-teal-500:  #00b894;
+  --ry-teal-600:  #009b7a;
+  --ry-teal-700:  #007d62;
+  --ry-teal-800:  #005e49;
+  --ry-teal-900:  #004032;
+
+  /* ----- 点缀色：星尘粉 (Cosmic Rose / Tertiary) ----- */
+  --ry-rose-50:   #fff0f5;
+  --ry-rose-100:  #ffd6e6;
+  --ry-rose-200:  #ffadcc;
+  --ry-rose-300:  #ff80b3;
+  --ry-rose-400:  #ff5c9a;
+  --ry-rose-500:  #e84a82;
+  --ry-rose-600:  #c73a6b;
+  --ry-rose-700:  #a32d55;
+  --ry-rose-800:  #7e2040;
+  --ry-rose-900:  #59152c;
+
+  /* ----- 警告：日曜琥珀 (Solar Amber) ----- */
+  --ry-amber-50:  #fff8e6;
+  --ry-amber-100: #ffe8a0;
+  --ry-amber-200: #ffd760;
+  --ry-amber-300: #ffc430;
+  --ry-amber-400: #f5b020;
+  --ry-amber-500: #e6a23c;
+  --ry-amber-600: #c48820;
+  --ry-amber-700: #a26e14;
+  --ry-amber-800: #805408;
+  --ry-amber-900: #5c3a04;
+
+  /* ----- 成功绿 (沿用改造) ----- */
+  --ry-green-50:  #e6f7ed;
+  --ry-green-100: #b3e3c7;
+  --ry-green-200: #80cfa1;
+  --ry-green-300: #4dbb7b;
+  --ry-green-400: #26a75c;
+  --ry-green-500: #1a9e6a;
+  --ry-green-600: #158054;
+  --ry-green-700: #106240;
+  --ry-green-800: #0b442c;
+  --ry-green-900: #062618;
+
+  /* ----- 危险红 ----- */
+  --ry-red-50:    #fde8e8;
+  --ry-red-100:   #f9bdbd;
+  --ry-red-200:   #f49292;
+  --ry-red-300:   #ef6767;
+  --ry-red-400:   #ea4242;
+  --ry-red-500:   #e64c3c;
+  --ry-red-600:   #c92a2a;
+  --ry-red-700:   #a31e1e;
+  --ry-red-800:   #7c1414;
+  --ry-red-900:   #560a0a;
+
+  /* ----- 中性色：星轨灰 (Stellar Gray) ----- */
+  --ry-gray-50:   #f7f8fc;
+  --ry-gray-100:  #eef0f7;
+  --ry-gray-200:  #d5d9e6;
+  --ry-gray-300:  #b3bacc;
+  --ry-gray-400:  #8c94a8;
+  --ry-gray-500:  #6b7385;
+  --ry-gray-600:  #53596b;
+  --ry-gray-700:  #3c4252;
+  --ry-gray-800:  #262b3a;
+  --ry-gray-900:  #0f1220;
+}
+
+/* ===== 2. 语义 Token — 暗色优先 (Dark Mode First) ===== */
+:root {
+  /* --- 背景层级 --- */
+  --ry-bg-deepest:   #05030d;
+  --ry-bg-base:      #0a0716;
+  --ry-bg-surface:   #0f0d1e;
+  --ry-bg-elevated:  #161329;
+  --ry-bg-overlay:   rgba(5, 3, 13, 0.85);
+
+  /* --- 文字 --- */
+  --ry-text-primary:    #eaecf5;
+  --ry-text-secondary:  #949bb5;
+  --ry-text-tertiary:   #5e6480;
+  --ry-text-disabled:   #383d55;
+  --ry-text-inverse:    #ffffff;
+  --ry-text-on-glass:   rgba(234, 236, 245, 0.9);
+
+  /* --- 边框 --- */
+  --ry-border-default:  rgba(148, 155, 181, 0.15);
+  --ry-border-subtle:   rgba(148, 155, 181, 0.08);
+  --ry-border-hover:    rgba(148, 155, 181, 0.25);
+  --ry-border-glass:    rgba(255, 255, 255, 0.06);
+
+  /* --- 功能色 (语义映射) --- */
+  --ry-color-primary:   var(--ry-purple-400);
+  --ry-color-accent:    var(--ry-teal-400);
+  --ry-color-rose:      var(--ry-rose-400);
+  --ry-color-info:      var(--ry-purple-400);
+  --ry-color-success:   var(--ry-teal-400);
+  --ry-color-warning:   var(--ry-amber-400);
+  --ry-color-danger:    var(--ry-rose-400);
+}
+
+/* ===== 3. 玻璃拟态系统 (Glassmorphism 2.0) ===== */
+:root {
+  /* --- 玻璃级别 1：微妙 (Subtle) — 静态卡片、侧栏 --- */
+  --ry-glass-1-bg:       rgba(15, 13, 30, 0.25);
+  --ry-glass-1-blur:     8px;
+  --ry-glass-1-border:   rgba(255, 255, 255, 0.05);
+  --ry-glass-1-shadow:   0 2px 12px rgba(0, 0, 0, 0.3);
+
+  /* --- 玻璃级别 2：中等 (Medium) — 面板、弹窗 --- */
+  --ry-glass-2-bg:       rgba(15, 13, 30, 0.35);
+  --ry-glass-2-blur:     16px;
+  --ry-glass-2-border:   rgba(255, 255, 255, 0.07);
+  --ry-glass-2-shadow:   0 8px 32px rgba(0, 0, 0, 0.35);
+
+  /* --- 玻璃级别 3：强烈 (Strong) — 导航栏、头部 --- */
+  --ry-glass-3-bg:       rgba(15, 13, 30, 0.45);
+  --ry-glass-3-blur:     24px;
+  --ry-glass-3-border:   rgba(255, 255, 255, 0.08);
+  --ry-glass-3-shadow:   0 4px 24px rgba(0, 0, 0, 0.4);
+
+  /* --- 玻璃级别 4：冰霜 (Frosted) — 模态背景、浮层 --- */
+  --ry-glass-4-bg:       rgba(15, 13, 30, 0.15);
+  --ry-glass-4-blur:     40px;
+  --ry-glass-4-border:   rgba(255, 255, 255, 0.03);
+  --ry-glass-4-shadow:   0 16px 64px rgba(0, 0, 0, 0.5);
+
+  /* --- 玻璃渐变边框光晕 --- */
+  --ry-glass-border-gradient: linear-gradient(
+    135deg,
+    rgba(107, 74, 240, 0.25),
+    rgba(0, 212, 170, 0.15),
+    rgba(255, 255, 255, 0.05)
+  );
+}
+
+/* ===== 4. 阴影 & 辉光系统 ===== */
+:root {
+  /* --- 实影 (Occlusion Shadow) --- */
+  --ry-shadow-xs:  0 1px 2px rgba(0, 0, 0, 0.3);
+  --ry-shadow-sm:  0 2px 8px rgba(0, 0, 0, 0.35);
+  --ry-shadow-md:  0 8px 24px rgba(0, 0, 0, 0.4);
+  --ry-shadow-lg:  0 16px 48px rgba(0, 0, 0, 0.45);
+  --ry-shadow-xl:  0 24px 64px rgba(0, 0, 0, 0.5);
+
+  /* --- 彩色辉光 (Glow) — 用于强调元素 --- */
+  --ry-glow-primary:  0 0 20px rgba(107, 74, 240, 0.25),
+                       0 0 40px rgba(107, 74, 240, 0.1);
+  --ry-glow-accent:   0 0 20px rgba(0, 212, 170, 0.25),
+                       0 0 40px rgba(0, 212, 170, 0.1);
+  --ry-glow-rose:     0 0 20px rgba(255, 92, 154, 0.25),
+                       0 0 40px rgba(255, 92, 154, 0.1);
+  --ry-glow-amber:    0 0 20px rgba(245, 176, 32, 0.25),
+                       0 0 40px rgba(245, 176, 32, 0.1);
+
+  /* --- 内阴影 (Inset) — 玻璃深度感知 --- */
+  --ry-inset-subtle:  inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --ry-inset-glass:   inset 0 1px 0 rgba(255, 255, 255, 0.08),
+                      inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* ===== 5. 字体 & 排版 ===== */
+:root {
+  /* --- 字体族 --- */
+  --ry-font-sans:  'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+                    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+                    'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --ry-font-display: 'Inter', 'PingFang SC', 'Hiragino Sans GB',
+                      'Microsoft YaHei', sans-serif;
+  --ry-font-mono:  'JetBrains Mono', 'SF Mono', 'Cascadia Code',
+                    'Consolas', monospace;
+
+  /* --- 字号 --- */
+  --ry-text-3xs:  10px;
+  --ry-text-xs:   11px;
+  --ry-text-sm:   12px;
+  --ry-text-base: 13px;
+  --ry-text-md:   14px;
+  --ry-text-lg:   16px;
+  --ry-text-xl:   20px;
+  --ry-text-2xl:  24px;
+  --ry-text-3xl:  30px;
+  --ry-text-4xl:  36px;
+
+  /* --- 字重 --- */
+  --ry-weight-light:    300;
+  --ry-weight-normal:   400;
+  --ry-weight-medium:   500;
+  --ry-weight-semibold: 600;
+  --ry-weight-bold:     700;
+  --ry-weight-extrabold: 800;
+
+  /* --- 行高 --- */
+  --ry-leading-tight:   1.2;
+  --ry-leading-normal:  1.5;
+  --ry-leading-relaxed: 1.75;
+
+  /* --- 字间距 --- */
+  --ry-tracking-tight:  -0.02em;
+  --ry-tracking-normal: 0;
+  --ry-tracking-wide:   0.04em;
+  --ry-tracking-wider:  0.08em;
+  --ry-tracking-widest: 0.16em;
+}
+
+/* ===== 6. 间距 & 尺寸 ===== */
+:root {
+  --ry-space-1:   4px;
+  --ry-space-2:   8px;
+  --ry-space-3:   12px;
+  --ry-space-4:   16px;
+  --ry-space-5:   20px;
+  --ry-space-6:   24px;
+  --ry-space-7:   28px;
+  --ry-space-8:   32px;
+  --ry-space-10:  40px;
+  --ry-space-12:  48px;
+  --ry-space-16:  64px;
+  --ry-space-20:  80px;
+  --ry-space-24:  96px;
+}
+
+/* ===== 7. 圆角 ===== */
+:root {
+  --ry-radius-none: 0;
+  --ry-radius-xs:   4px;
+  --ry-radius-sm:   6px;
+  --ry-radius-md:   10px;
+  --ry-radius-lg:   14px;
+  --ry-radius-xl:   18px;
+  --ry-radius-2xl:  24px;
+  --ry-radius-3xl:  32px;
+  --ry-radius-full: 9999px;
+}
+
+/* ===== 8. 过渡 & 动画 ===== */
+:root {
+  --ry-ease-out-quint:  cubic-bezier(0.22, 1, 0.36, 1);
+  --ry-ease-in-out:     cubic-bezier(0.4, 0, 0.2, 1);
+  --ry-ease-spring:     cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ry-ease-bounce:     cubic-bezier(0.68, -0.55, 0.27, 1.55);
+
+  --ry-transition-fast:   120ms var(--ry-ease-in-out);
+  --ry-transition-normal: 250ms var(--ry-ease-in-out);
+  --ry-transition-slow:   400ms var(--ry-ease-out-quint);
+  --ry-transition-spring: 500ms var(--ry-ease-spring);
+
+  /* --- 玻璃过渡 (blur 动画需要 GPU 加速) --- */
+  --ry-transition-glass: backdrop-filter 400ms var(--ry-ease-out-quint),
+                         background 400ms var(--ry-ease-out-quint),
+                         border-color 250ms var(--ry-ease-in-out),
+                         box-shadow 400ms var(--ry-ease-out-quint);
+}
+
+/* ===== 9. Z-Index 层级 ===== */
+:root {
+  --ry-z-base:       1;
+  --ry-z-dropdown:   100;
+  --ry-z-sticky:     200;
+  --ry-z-overlay:    300;
+  --ry-z-modal:      400;
+  --ry-z-toast:      500;
+  --ry-z-tooltip:    600;
+  --ry-z-effects:    0;
+}
+
+/* ===== 10. Layout 尺寸 ===== */
+:root {
+  --ry-header-height:  60px;
+  --ry-sidebar-width:  256px;
+  --ry-sidebar-collapsed: 68px;
+  --ry-content-max-w:  1440px;
+  --ry-content-padding: 24px;
+}
+
+/* ===== 11. 极光渐变预设 (Gradient Accents) ===== */
+:root {
+  /* --- 径向辉光 (Radial Glow) --- */
+  --ry-glow-radial-purple: radial-gradient(
+    600px circle at var(--ry-glow-x, 50%) var(--ry-glow-y, 50%),
+    rgba(107, 74, 240, 0.12) 0%,
+    transparent 70%
+  );
+  --ry-glow-radial-teal: radial-gradient(
+    600px circle at var(--ry-glow-x, 50%) var(--ry-glow-y, 50%),
+    rgba(0, 212, 170, 0.10) 0%,
+    transparent 70%
+  );
+
+  /* --- 线性渐变扫光 (Sweep Gradient) --- */
+  --ry-gradient-sweep: linear-gradient(
+    135deg,
+    transparent 0%,
+    rgba(107, 74, 240, 0.08) 25%,
+    rgba(0, 212, 170, 0.06) 50%,
+    rgba(107, 74, 240, 0.08) 75%,
+    transparent 100%
+  );
+
+  /* --- 边框辉光渐变 --- */
+  --ry-border-glow: linear-gradient(
+    90deg,
+    rgba(107, 74, 240, 0.2),
+    rgba(0, 212, 170, 0.15),
+    rgba(255, 92, 154, 0.1),
+    rgba(107, 74, 240, 0.2)
+  );
+
+  /* --- 按钮渐变 --- */
+  --ry-gradient-btn-primary: linear-gradient(
+    135deg,
+    var(--ry-purple-400) 0%,
+    var(--ry-purple-300) 100%
+  );
+  --ry-gradient-btn-accent: linear-gradient(
+    135deg,
+    var(--ry-teal-400) 0%,
+    var(--ry-teal-300) 100%
+  );
+  --ry-gradient-btn-rose: linear-gradient(
+    135deg,
+    var(--ry-rose-400) 0%,
+    var(--ry-rose-300) 100%
+  );
+
+  /* --- 标题文字渐变 --- */
+  --ry-gradient-text-brand: linear-gradient(
+    135deg,
+    var(--ry-purple-300),
+    var(--ry-teal-400)
+  );
+}
+
+/* ===== 12. 3D 景深 Token (用于鼠标跟随透视) ===== */
+:root {
+  --ry-perspective: 1000px;
+  --ry-rotate-x: 0deg;
+  --ry-rotate-y: 0deg;
+  --ry-translate-z: 0px;
+}

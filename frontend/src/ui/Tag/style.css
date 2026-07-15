@@ -1,0 +1,67 @@
+/* ============================================================
+   Tag — 标签组件
+   ============================================================ */
+.ry-ui-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--ry-text-xs);
+  padding: 2px 10px;
+  border-radius: var(--ry-radius-full);
+  font-weight: var(--ry-weight-medium);
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+/* Filled variant */
+.ry-ui-tag--filled.ry-ui-tag--blue   { background: var(--ry-blue-500); color: white; }
+.ry-ui-tag--filled.ry-ui-tag--green  { background: var(--ry-green-500); color: white; }
+.ry-ui-tag--filled.ry-ui-tag--gold   { background: var(--ry-gold-500); color: white; }
+.ry-ui-tag--filled.ry-ui-tag--red    { background: var(--ry-red-500); color: white; }
+.ry-ui-tag--filled.ry-ui-tag--gray   { background: var(--ry-gray-500); color: white; }
+.ry-ui-tag--filled.ry-ui-tag--cyan   { background: var(--ry-blue-300); color: white; }
+.ry-ui-tag--filled.ry-ui-tag--purple { background: #7c3aed; color: white; }
+
+/* Light variant */
+.ry-ui-tag--light.ry-ui-tag--blue   { background: rgba(45, 110, 207, 0.08); color: var(--ry-blue-500); }
+.ry-ui-tag--light.ry-ui-tag--green  { background: rgba(34, 166, 126, 0.08); color: var(--ry-green-600); }
+.ry-ui-tag--light.ry-ui-tag--gold   { background: rgba(201, 168, 76, 0.08); color: var(--ry-gold-600); }
+.ry-ui-tag--light.ry-ui-tag--red    { background: rgba(230, 76, 60, 0.08); color: var(--ry-red-500); }
+.ry-ui-tag--light.ry-ui-tag--gray   { background: var(--ry-gray-100); color: var(--ry-gray-600); }
+.ry-ui-tag--light.ry-ui-tag--cyan   { background: rgba(74, 158, 255, 0.08); color: var(--ry-blue-500); }
+.ry-ui-tag--light.ry-ui-tag--purple { background: rgba(124, 58, 237, 0.08); color: #7c3aed; }
+
+/* Dot variant */
+.ry-ui-tag--dot {
+  background: none;
+  padding: 0;
+  gap: 6px;
+}
+.ry-ui-tag__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.ry-ui-tag--dot.ry-ui-tag--blue .ry-ui-tag__dot,
+.ry-ui-tag--dot.ry-ui-tag--cyan .ry-ui-tag__dot { background: var(--ry-blue-500); }
+.ry-ui-tag--dot.ry-ui-tag--green .ry-ui-tag__dot { background: var(--ry-green-500); }
+.ry-ui-tag--dot.ry-ui-tag--gold .ry-ui-tag__dot { background: var(--ry-gold-500); }
+.ry-ui-tag--dot.ry-ui-tag--red .ry-ui-tag__dot { background: var(--ry-red-500); }
+.ry-ui-tag--dot.ry-ui-tag--gray .ry-ui-tag__dot { background: var(--ry-gray-400); }
+
+/* Dot status component */
+.ry-ui-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--ry-text-sm);
+}
+.ry-ui-dot__circle {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.ry-ui-dot--success .ry-ui-dot__circle { background: var(--ry-color-success); }
+.ry-ui-dot--warning .ry-ui-dot__circle { background: var(--ry-color-warning); }
+.ry-ui-dot--danger .ry-ui-dot__circle { background: var(--ry-color-danger); }
+.ry-ui-dot--default .ry-ui-dot__circle { background: var(--ry-gray-400); }

@@ -1,0 +1,74 @@
+/* ============================================================
+   Modal — 弹窗
+   ============================================================ */
+.ry-ui-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--ry-bg-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--ry-z-modal);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  padding: var(--ry-space-6);
+}
+
+.ry-ui-modal {
+  background: var(--ry-bg-elevated);
+  border-radius: var(--ry-radius-xl);
+  box-shadow: var(--ry-shadow-xl);
+  width: 100%;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--ry-border-subtle);
+  position: relative;
+}
+
+.ry-ui-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--ry-space-5) var(--ry-space-6) 0;
+}
+
+.ry-ui-modal__title {
+  font-size: var(--ry-text-lg);
+  font-weight: var(--ry-weight-semibold);
+  color: var(--ry-text-primary);
+  margin: 0;
+}
+
+.ry-ui-modal__close {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--ry-text-tertiary);
+  border-radius: var(--ry-radius-sm);
+  cursor: pointer;
+  transition: all var(--ry-transition-fast);
+}
+
+.ry-ui-modal__close:hover {
+  background: var(--ry-gray-100);
+  color: var(--ry-text-primary);
+}
+
+.ry-ui-modal__body {
+  padding: var(--ry-space-5) var(--ry-space-6);
+  overflow-y: auto;
+  flex: 1;
+}
+
+.ry-ui-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--ry-space-3);
+  padding: var(--ry-space-4) var(--ry-space-6);
+  border-top: 1px solid var(--ry-border-subtle);
+}

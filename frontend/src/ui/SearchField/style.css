@@ -1,0 +1,63 @@
+/* ============================================================
+   SearchField — 搜索栏
+   ============================================================ */
+.ry-ui-search {
+  position: relative;
+  flex: 1;
+  min-width: 180px;
+  max-width: 320px;
+}
+
+.ry-ui-search__icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ry-text-tertiary);
+  pointer-events: none;
+}
+
+.ry-ui-search__input {
+  width: 100%;
+  height: 36px;
+  padding: 0 32px 0 36px;
+  border: 1px solid var(--ry-border-default);
+  border-radius: var(--ry-radius-md);
+  font-size: var(--ry-text-base);
+  outline: none;
+  background: var(--ry-bg-surface);
+  color: var(--ry-text-primary);
+  transition: all var(--ry-transition-fast);
+}
+
+.ry-ui-search__input::placeholder {
+  color: var(--ry-text-tertiary);
+}
+
+.ry-ui-search__input:focus {
+  border-color: var(--ry-blue-400);
+  box-shadow: 0 0 0 3px rgba(45, 110, 207, 0.1);
+}
+
+.ry-ui-search__clear {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--ry-text-tertiary);
+  border-radius: var(--ry-radius-sm);
+  cursor: pointer;
+  transition: all var(--ry-transition-fast);
+}
+
+.ry-ui-search__clear:hover {
+  background: var(--ry-gray-100);
+  color: var(--ry-text-primary);
+}

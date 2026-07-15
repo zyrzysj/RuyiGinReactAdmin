@@ -1,0 +1,240 @@
+/* ============================================================
+   如意设计系统 — Design Tokens
+   管理后台视觉规范核心层
+   ============================================================
+   分层方式遵循 ITCSS: Settings → Tools → Generic → Elements → Objects → Components → Utilities
+   ============================================================ */
+
+/* ===== 1. 色板 — 如意科技蓝 ===== */
+:root {
+  /* ----- 主色：深邃科技蓝 ----- */
+  --ry-blue-50:  #e8f0fe;
+  --ry-blue-100: #c7dafc;
+  --ry-blue-200: #9bbcf9;
+  --ry-blue-300: #6e9ef5;
+  --ry-blue-400: #4a85f0;
+  --ry-blue-500: #2d6ecf;
+  --ry-blue-600: #1a55b0;
+  --ry-blue-700: #0f3f8a;
+  --ry-blue-800: #0a2a5e;
+  --ry-blue-900: #06183a;
+
+  /* ----- 金色点缀 ----- */
+  --ry-gold-50:  #fdf6e3;
+  --ry-gold-100: #f9eab5;
+  --ry-gold-200: #f2d97a;
+  --ry-gold-300: #e8c94a;
+  --ry-gold-400: #d9b83a;
+  --ry-gold-500: #c9a84c;
+  --ry-gold-600: #a8882e;
+  --ry-gold-700: #866b1e;
+  --ry-gold-800: #634f14;
+  --ry-gold-900: #3d300b;
+
+  /* ----- 翠绿（成功） ----- */
+  --ry-green-50:  #e6f7ed;
+  --ry-green-100: #b3e3c7;
+  --ry-green-200: #80cfa1;
+  --ry-green-300: #4dbb7b;
+  --ry-green-400: #26a75c;
+  --ry-green-500: #22a67e;
+  --ry-green-600: #1a8a62;
+  --ry-green-700: #126e46;
+  --ry-green-800: #0a522a;
+  --ry-green-900: #063618;
+
+  /* ----- 琥珀（警告） ----- */
+  --ry-amber-50:  #fff7e0;
+  --ry-amber-100: #ffe6a0;
+  --ry-amber-200: #ffd560;
+  --ry-amber-300: #ffc430;
+  --ry-amber-400: #f5b020;
+  --ry-amber-500: #e6a23c;
+  --ry-amber-600: #c48820;
+  --ry-amber-700: #a26e14;
+  --ry-amber-800: #805408;
+  --ry-amber-900: #5c3a04;
+
+  /* ----- 赤红（危险） ----- */
+  --ry-red-50:    #fde8e8;
+  --ry-red-100:   #f9bdbd;
+  --ry-red-200:   #f49292;
+  --ry-red-300:   #ef6767;
+  --ry-red-400:   #ea4242;
+  --ry-red-500:   #e64c3c;
+  --ry-red-600:   #c92a2a;
+  --ry-red-700:   #a31e1e;
+  --ry-red-800:   #7c1414;
+  --ry-red-900:   #560a0a;
+
+  /* ----- 中性色 ----- */
+  --ry-gray-50:   #f8f9fb;
+  --ry-gray-100:  #f0f2f5;
+  --ry-gray-200:  #e2e6ed;
+  --ry-gray-300:  #ced4dc;
+  --ry-gray-400:  #a8b2c0;
+  --ry-gray-500:  #7a8898;
+  --ry-gray-600:  #5a6a7a;
+  --ry-gray-700:  #3d4a5a;
+  --ry-gray-800:  #253040;
+  --ry-gray-900:  #121a28;
+}
+
+/* ===== 2. 暗色模式色板 ===== */
+[data-theme="dark"] {
+  --ry-blue-50:  #06183a;
+  --ry-blue-100: #0a2a5e;
+  --ry-blue-200: #0f3f8a;
+  --ry-blue-300: #1a55b0;
+  --ry-blue-400: #2d6ecf;
+  --ry-blue-500: #4a85f0;
+  --ry-blue-600: #6e9ef5;
+  --ry-blue-700: #9bbcf9;
+  --ry-blue-800: #c7dafc;
+  --ry-blue-900: #e8f0fe;
+
+  --ry-gray-50:  #121a28;
+  --ry-gray-100: #253040;
+  --ry-gray-200: #3d4a5a;
+  --ry-gray-300: #5a6a7a;
+  --ry-gray-400: #7a8898;
+  --ry-gray-500: #a8b2c0;
+  --ry-gray-600: #ced4dc;
+  --ry-gray-700: #e2e6ed;
+  --ry-gray-800: #f0f2f5;
+  --ry-gray-900: #f8f9fb;
+}
+
+/* ===== 3. 语义 Token ===== */
+:root {
+  /* 背景 */
+  --ry-bg-base:       var(--ry-gray-50);
+  --ry-bg-surface:    #ffffff;
+  --ry-bg-elevated:   #ffffff;
+  --ry-bg-overlay:    rgba(6, 24, 58, 0.6);
+
+  /* 文字 */
+  --ry-text-primary:   var(--ry-gray-900);
+  --ry-text-secondary: var(--ry-gray-600);
+  --ry-text-tertiary:  var(--ry-gray-400);
+  --ry-text-disabled:  var(--ry-gray-300);
+  --ry-text-inverse:   #ffffff;
+
+  /* 边框 */
+  --ry-border-default: var(--ry-gray-200);
+  --ry-border-subtle:  var(--ry-gray-100);
+  --ry-border-hover:   var(--ry-gray-300);
+
+  /* 阴影 */
+  --ry-shadow-xs:  0 1px 2px rgba(6, 24, 58, 0.04);
+  --ry-shadow-sm:  0 1px 4px rgba(6, 24, 58, 0.06);
+  --ry-shadow-md:  0 4px 12px rgba(6, 24, 58, 0.08);
+  --ry-shadow-lg:  0 8px 24px rgba(6, 24, 58, 0.12);
+  --ry-shadow-xl:  0 16px 48px rgba(6, 24, 58, 0.16);
+
+  /* 功能色 */
+  --ry-color-info:    var(--ry-blue-500);
+  --ry-color-success: var(--ry-green-500);
+  --ry-color-warning: var(--ry-amber-500);
+  --ry-color-danger:  var(--ry-red-500);
+  --ry-color-gold:    var(--ry-gold-500);
+}
+
+[data-theme="dark"] {
+  --ry-bg-base:       var(--ry-gray-50);
+  --ry-bg-surface:    var(--ry-gray-100);
+  --ry-bg-elevated:   var(--ry-gray-200);
+  --ry-bg-overlay:    rgba(0, 0, 0, 0.7);
+
+  --ry-text-primary:   var(--ry-gray-900);
+  --ry-text-secondary: var(--ry-gray-700);
+  --ry-text-tertiary:  var(--ry-gray-500);
+  --ry-text-disabled:  var(--ry-gray-400);
+  --ry-text-inverse:   #ffffff;
+
+  --ry-border-default: var(--ry-gray-300);
+  --ry-border-subtle:  var(--ry-gray-200);
+  --ry-border-hover:   var(--ry-gray-400);
+
+  --ry-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --ry-shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.25);
+  --ry-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --ry-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* ===== 4. 间距 ===== */
+:root {
+  --ry-space-1:  4px;
+  --ry-space-2:  8px;
+  --ry-space-3:  12px;
+  --ry-space-4:  16px;
+  --ry-space-5:  20px;
+  --ry-space-6:  24px;
+  --ry-space-8:  32px;
+  --ry-space-10: 40px;
+  --ry-space-12: 48px;
+  --ry-space-16: 64px;
+}
+
+/* ===== 5. 圆角 ===== */
+:root {
+  --ry-radius-none: 0;
+  --ry-radius-xs:   2px;
+  --ry-radius-sm:   4px;
+  --ry-radius-md:   8px;
+  --ry-radius-lg:   12px;
+  --ry-radius-xl:   16px;
+  --ry-radius-2xl:  20px;
+  --ry-radius-full: 9999px;
+}
+
+/* ===== 6. 字体 ===== */
+:root {
+  --ry-font-sans:  -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+                    'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue',
+                    Helvetica, Arial, sans-serif;
+  --ry-font-mono:  'SF Mono', 'Cascadia Code', 'Consolas', 'JetBrains Mono', monospace;
+
+  --ry-text-xs:    11px;
+  --ry-text-sm:    12px;
+  --ry-text-base:  13px;
+  --ry-text-md:    14px;
+  --ry-text-lg:    16px;
+  --ry-text-xl:    20px;
+  --ry-text-2xl:   24px;
+  --ry-text-3xl:   30px;
+
+  --ry-weight-normal: 400;
+  --ry-weight-medium: 500;
+  --ry-weight-semibold: 600;
+  --ry-weight-bold: 700;
+
+  --ry-leading-tight: 1.25;
+  --ry-leading-normal: 1.5;
+  --ry-leading-relaxed: 1.75;
+}
+
+/* ===== 7. 过渡 ===== */
+:root {
+  --ry-transition-fast:   150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --ry-transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --ry-transition-slow:   400ms cubic-bezier(0.4, 0, 0.2, 1);
+  --ry-transition-spring: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ===== 8. Z-Index 层级 ===== */
+:root {
+  --ry-z-dropdown:   100;
+  --ry-z-sticky:     200;
+  --ry-z-overlay:    300;
+  --ry-z-modal:      400;
+  --ry-z-toast:      500;
+  --ry-z-tooltip:    600;
+}
+
+/* ===== 9.  layout 尺寸 ===== */
+:root {
+  --ry-header-height:  60px;
+  --ry-sidebar-width:  240px;
+  --ry-content-max-w:  1440px;
+}

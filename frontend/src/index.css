@@ -1,51 +1,32 @@
-/* 如意国风科技蓝 主题变量 */
-:root {
-  /* 主色调 */
-  --ry-primary-darkest: #0a1830;
-  --ry-primary-dark: #0d1f3c;
-  --ry-primary: #1a3a6b;
-  --ry-primary-light: #2d6ecf;
-  --ry-primary-lighter: #4a9eff;
+/* ============================================================
+   如意管理后台 — 全局样式
+   加载顺序: 设计 Token → 2026 星璃主题 → 玻璃拟态 → 动画 → 特效 → 重置
+   ============================================================ */
 
-  /* 金色点缀 */
-  --ry-gold: #c9a84c;
-  --ry-gold-light: #e8d48b;
-  --ry-gold-dark: #a8882e;
+/* ===== 设计系统 Token (基础) ===== */
+@import './styles/tokens.css';
 
-  /* 中性色 */
-  --ry-bg: #f0f4f8;
-  --ry-bg-card: #ffffff;
-  --ry-text-primary: #1a2a3a;
-  --ry-text-secondary: #5a6a7a;
-  --ry-text-light: #e0e8f0;
-  --ry-border: #d0d8e0;
-  --ry-border-light: #e8eef3;
+/* ===== 星璃主题 — 2026 暗色玻璃拟态体系 =====
+   包含: 完整色板(50-900), 玻璃变量, 阴影辉光, 排版, 渐变预设, 3D Token
+   默认暗色优先，可与 tokens.css 共存
+   ========================================= */
+@import './styles/theme-glass.css';
 
-  /* 功能色 */
-  --ry-success: #22a67e;
-  --ry-warning: #e6a23c;
-  --ry-danger: #e64c3c;
-  --ry-info: #4a9eff;
+/* ===== 玻璃拟态 2.0 工具类 ===== */
+@import './styles/glass.css';
 
-  /* 尺寸 */
-  --header-height: 60px;
-  --sidebar-width: 240px;
+/* ===== 星璃玻璃组件库 (卡片/按钮/表单/表格/弹窗等) ===== */
+@import './styles/glass-components.css';
 
-  /* 圆角 */
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+/* ===== 动画系统 ===== */
+@import './styles/animations.css';
 
-  /* 阴影 */
-  --shadow-sm: 0 1px 3px rgba(10, 24, 48, 0.08);
-  --shadow-md: 0 4px 12px rgba(10, 24, 48, 0.12);
-  --shadow-lg: 0 8px 24px rgba(10, 24, 48, 0.16);
+/* ===== 视觉特效 (Blob / 辉光 / 3D / 渐变背景) ===== */
+@import './styles/effects.css';
 
-  /* 过渡 */
-  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* 全局重置 */
+/* ============================================================
+   全局重置
+   ============================================================ */
 *, *::before, *::after {
   margin: 0;
   padding: 0;
@@ -59,17 +40,18 @@ html, body, #root {
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
-    'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial,
-    sans-serif;
-  font-size: 14px;
+  font-family: var(--ry-font-sans);
+  font-size: var(--ry-text-base);
+  line-height: var(--ry-leading-normal);
   color: var(--ry-text-primary);
-  background: var(--ry-bg);
+  background: var(--ry-bg-deepest, var(--ry-bg-base, #0a0716));
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* 滚动条美化 */
+/* ============================================================
+   滚动条
+   ============================================================ */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -80,16 +62,52 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(26, 58, 107, 0.2);
+  background: rgba(148, 155, 181, 0.12);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(26, 58, 107, 0.35);
+  background: rgba(148, 155, 181, 0.2);
 }
 
-/* 选中颜色 */
+/* ============================================================
+   选中颜色
+   ============================================================ */
 ::selection {
-  background: var(--ry-primary-light);
-  color: white;
+  background: rgba(107, 74, 240, 0.3);
+  color: var(--ry-text-primary, #fff);
+}
+
+/* ============================================================
+   链接
+   ============================================================ */
+a {
+  color: var(--ry-purple-300, var(--ry-blue-500));
+  text-decoration: none;
+  transition: color var(--ry-transition-fast);
+}
+
+a:hover {
+  color: var(--ry-purple-200, var(--ry-blue-400));
+}
+
+/* ============================================================
+   focus-visible 辅助
+   ============================================================ */
+:focus-visible {
+  outline: 2px solid rgba(107, 74, 240, 0.35);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   工具类
+   ============================================================ */
+.ry-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ry-mono {
+  font-family: var(--ry-font-mono);
 }

@@ -12,13 +12,13 @@ export default function Header() {
           <svg className="ry-logo-icon" viewBox="0 0 32 32" width="28" height="28">
             <defs>
               <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#4a9eff" />
-                <stop offset="100%" stopColor="#2d6ecf" />
+                <stop offset="0%" stopColor="#8b6df7" />
+                <stop offset="100%" stopColor="#4a9eff" />
               </linearGradient>
             </defs>
             <circle cx="16" cy="16" r="14" fill="none" stroke="url(#logoGradient)" strokeWidth="2" />
-            <path d="M16 6 L16 26 M8 12 L24 12 M8 20 L24 20" stroke="#c9a84c" strokeWidth="1.5" strokeLinecap="round" />
-            <circle cx="16" cy="16" r="3" fill="#c9a84c" />
+            <path d="M16 6 L16 26 M8 12 L24 12 M8 20 L24 20" stroke="#6b4af0" strokeWidth="1.5" strokeLinecap="round" />
+            <circle cx="16" cy="16" r="3" fill="#00d4aa" />
           </svg>
           <span className="ry-logo-text">如意管理</span>
         </div>
